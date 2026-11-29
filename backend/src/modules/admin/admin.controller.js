@@ -7,10 +7,11 @@ export async function listUsers(req, res) {
   }
   try {
     const result = await pool.query(
-      `SELECT id, email, business_name, role, status
-       FROM users
-       WHERE status = $1
-       ORDER BY id`,
+      `SELECT u.id, u.email, u.full_name, u.role, u.status, d.name AS department
+       FROM users u
+       LEFT JOIN departments d ON d.id = u.department_id
+       WHERE u.status = $1
+       ORDER BY u.id`,
       [status]
     );
     res.json(result.rows);
@@ -22,7 +23,7 @@ export async function listUsers(req, res) {
 
 export async function updateUserStatus(req, res) {
   const { id } = req.params;
-  const { status } = req.body;
+  const { status } = req.body ?? {};
 
   if (!Number.isInteger(Number(id))) {
     return res.status(400).json({ error: 'id must be a number' });

@@ -1,27 +1,26 @@
 import bcrypt from 'bcryptjs';
 import pool from './db/db.js';
 
-async function seedDemoAccounts() {
-  const adminHash = await bcrypt.hash('demo1234', 10);
-  await pool.query(
-    `INSERT INTO users (email, password_hash, business_name, role, status)
-     VALUES ($1, $2, 'Demo Admin', 'admin', 'approved')
-     ON CONFLICT (email) DO UPDATE
-     SET password_hash = EXCLUDED.password_hash, role = 'admin', status = 'approved'`,
-    ['admin@demo.com', adminHash]
-  );
+const password = 'demo1234';
+const hash = await bcrypt.hash(password, 10);
 
-  const buyerHash = await bcrypt.hash('demo1234', 10);
-  await pool.query(
-    `INSERT INTO users (email, password_hash, business_name, role, status)
-     VALUES ($1, $2, 'Demo Buyer', 'buyer', 'approved')
-     ON CONFLICT (email) DO UPDATE
-     SET password_hash = EXCLUDED.password_hash, role = 'buyer', status = 'approved'`,
-    ['buyer@demo.com', buyerHash]
-  );
+const users = [
+  ['admin@demo.com', 'Demo Admin', 'admin', null],
+  ['agent@demo.com', 'Demo IT Agent', 'agent', 'IT'],
+  ['employee@demo.com', 'Demo Employee', 'employee', null],
+];
 
-  console.log('Demo accounts ready!');
-  await pool.end();
+for (const [email, name, role, department] of users) {
+  await pool.query(
+    `INSERT INTO users (email, password_hash, full_name, role, status, department_id)
+     VALUES ($1, $2, $3, $4, 'approved',
+             (SELECT id FROM departments WHERE name = $5))
+     ON CONFLICT (email) DO UPDATE
+     SET password_hash = EXCLUDED.password_hash, role = EXCLUDED.role,
+         status = 'approved', department_id = EXCLUDED.department_id`,
+    [email, hash, name, role, department]
+  );
 }
 
-seedDemoAccounts();
+console.log('Demo users ready (password: demo1234)');
+await pool.end();

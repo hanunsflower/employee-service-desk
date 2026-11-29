@@ -1,0 +1,25 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "dev": "node --env-file=.env --watch src/server.js",
+  "migrate": "node --env-file=.env src/migrate.js",
+  "migrate:test": "node --env-file=.env --env-file=.env.test src/migrate.js",
+  "seed:test": "node --env-file=.env --env-file=.env.test src/seed-admin.js",
+  "start:test": "node --env-file=.env --env-file=.env.test src/server.js",
+  "test": "node --env-file=.env --env-file=.env.test --test"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  }
+}

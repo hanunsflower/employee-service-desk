@@ -1,25 +1,75 @@
-import { Routes, Route, Navigate } from "react-router-dom";
-import Login from "./pages/Login.jsx";
-import Register from "./pages/Register.jsx";
-import Home from "./pages/Home.jsx";
-import AdminBuyers from "./pages/AdminBuyers.jsx";
-import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import { Routes, Route, Navigate, Outlet } from "react-router-dom";
+import ProtectedRoute from "./components/ProtectedRoute";
+import NavBar from "./components/NavBar";
 
-export default function App() {
+// Pages
+import Landing from "./pages/Landing"; // <-- Added Landing
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Home from "./pages/Home";
+import NewRequest from "./pages/NewRequest";
+import MyRequests from "./pages/MyRequests";
+import Queue from "./pages/Queue";
+import AdminUsers from "./pages/AdminUsers";
+
+function AppLayout() {
+  return (
+    <div>
+      <NavBar />
+      <main style={{ padding: "2rem", maxWidth: "1200px", margin: "0 auto" }}>
+        <Outlet />
+      </main>
+    </div>
+  );
+}
+
+function App() {
   return (
     <Routes>
+      {/* Root goes to Landing */}
+      <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/" element={<Home />} />
-      <Route
-        path="/admin/buyers"
-        element={
-          <ProtectedRoute role="admin">
-            <AdminBuyers />
-          </ProtectedRoute>
-        }
-      />
-      <Route path="*" element={<Navigate to="/" />} />
+
+      <Route element={<AppLayout />}>
+        <Route path="/home" element={<Home />} />
+        <Route
+          path="/requests"
+          element={
+            <ProtectedRoute role="employee">
+              <MyRequests />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/requests/new"
+          element={
+            <ProtectedRoute role="employee">
+              <NewRequest />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/queue"
+          element={
+            <ProtectedRoute role="agent">
+              <Queue />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/users"
+          element={
+            <ProtectedRoute role="admin">
+              <AdminUsers />
+            </ProtectedRoute>
+          }
+        />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
+
+export default App;

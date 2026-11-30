@@ -1,97 +1,237 @@
-.form {
+.container {
+  min-height: 100vh;
+  display: flex;
+  background-color: #ffffff;
+  color: #0f172a; /* Dark text */
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* --- LEFT SIDE (Form) --- */
+.formSide {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: #ffffff;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
   width: 100%;
   max-width: 400px;
-  margin: 0;
-  padding: 36px 32px;
-  background: var(--card);
-  border-radius: 24px;
-  box-shadow: var(--shadow);
-  border-top: 6px solid var(--primary);
 }
 
-.back { font-size: 0.85rem; color: var(--muted); }
-.title { margin: 14px 0 4px; font-size: 1.9rem; }
-.sub { color: var(--muted); margin: 0 0 12px; font-size: 0.92rem; }
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: -0.5px;
+}
 
-.form input { display: block; width: 100%; margin: 12px 0; }
-.form button { width: 100%; margin: 14px 0 6px; padding: 12px; font-size: 1rem; }
+.card h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  color: #64748b;
+  margin-bottom: 2.5rem;
+  font-size: 0.95rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.formGroup label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.formGroup input {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.form button[type="submit"] {
+  background: #4f46e5;
+  color: white;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.2s;
+}
+
+.form button[type="submit"]:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
 
 .error {
-  background: #fff5f5;
-  color: var(--danger);
-  border-left: 4px solid var(--danger);
-  padding: 8px 12px;
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 0.75rem;
   border-radius: 8px;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  border: 1px solid #fecaca;
 }
 
-.footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 16px; }
-
-/* --- NEW DEMO SECTION --- */
-.demoSection {
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px dashed #e0d0d8;
+.footer {
   text-align: center;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.footer a {
+  color: #4f46e5;
+  font-weight: 600;
+}
+.footer a:hover { text-decoration: underline; }
+
+/* Demo Section */
+.demoSection {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
 }
 
 .demoText {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin: 0 0 12px;
-  font-weight: 500;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+  text-align: center;
 }
 
 .demoBtns {
   display: flex;
-  gap: 10px;
-  justify-content: center;
+  gap: 0.5rem;
 }
 
-/* We use a more specific selector here so your generic button styles don't override them */
-.demoBtns .demoBuyer, 
-.demoBtns .demoAdmin {
+.demoBtns button {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 0.6rem;
+  border-radius: 6px;
   font-size: 0.85rem;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid transparent;
+  font-weight: 500;
+  color: #334155;
   cursor: pointer;
-  transition: all 0.2s ease;
-  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.demoBtns button:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+/* --- RIGHT SIDE (Graphic) --- */
+.brandSide {
+  flex: 1.2;
+  background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: auto; /* Overrides the width: 100% from .form button */
-  margin: 0; 
 }
 
-.demoBuyer {
-  background: #ebfbee;
-  color: #2b8a3e;
-  border-color: #c3f0ca;
-}
-.demoBuyer:hover:not(:disabled) {
-  background: #d3f9d8;
-  transform: translateY(-2px);
-}
-
-.demoAdmin {
-  background: #fff0f6;
-  color: var(--primary-dark);
-  border-color: #ffd6e7;
-}
-.demoAdmin:hover:not(:disabled) {
-  background: #ffe3ee;
-  transform: translateY(-2px);
+/* The glowing orbs */
+.brandSide::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, rgba(255,255,255,0) 70%);
+  top: -100px;
+  right: -100px;
+  border-radius: 50%;
+  animation: pulse 8s infinite alternate;
 }
 
-.demoBuyer:disabled, 
-.demoAdmin:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.brandSide::after {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255,255,255,0) 70%);
+  bottom: -100px;
+  left: -100px;
+  border-radius: 50%;
+  animation: pulse 10s infinite alternate-reverse;
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-  .demoBtns { flex-direction: column; }
+@keyframes pulse {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.1) translate(-20px, 20px); }
+}
+
+/* Glassmorphism Card */
+.glassCard {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 4rem;
+  border-radius: 24px;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.glassCard h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+.glassCard p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .brandSide { display: none; }
 }

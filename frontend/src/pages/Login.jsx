@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { api } from "../api.js";
-import AuthLayout from "../components/AuthLayout.jsx";
+import { Command } from "lucide-react"; // Using an icon for the logo
 import styles from "./Login.module.css";
 
 export default function Login() {
@@ -11,59 +11,25 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-    async function handleLogin(loginEmail, loginPassword) {
-      setError("");
-      setLoading(true);
+  async function handleLogin(loginEmail, loginPassword) {
+    setError("");
+    setLoading(true);
 
-      const { ok, data } = await api("POST", "/api/auth/login", {
-        email: loginEmail,
-        password: loginPassword,
-      });
+    const { ok, data } = await api("POST", "/api/auth/login", {
+      email: loginEmail,
+      password: loginPassword,
+    });
 
-      if (!ok) {
-        setError(data?.error || "Something went wrong");
-        setLoading(false);
-        return;
-      }
-
-      localStorage.setItem("token", data.token);
-
-      let userRole = null;
-
-      // Decode the token
-      if (data.token) {
-        try {
-          const payloadBase64 = data.token.split(".")[1];
-          const decodedPayload = JSON.parse(window.atob(payloadBase64));
-
-          // --- DEBUG LOG ---
-          console.log("What is inside the decoded token?", decodedPayload);
-
-          userRole = decodedPayload.role;
-        } catch (err) {
-          console.error("Could not decode token", err);
-        }
-      }
-
-      // Fallback: check if backend sends role directly
-      if (!userRole && data.role) {
-        userRole = data.role;
-      }
-
-      console.log("Final Role Detected:", userRole);
-
-      if (userRole) {
-        localStorage.setItem("role", userRole);
-      }
-
-      if (userRole === "admin") {
-        navigate("/admin/buyers");
-      } else {
-        navigate("/");
-      }
-
+    if (!ok) {
+      setError(data?.error || "Something went wrong");
       setLoading(false);
+      return;
     }
+
+    localStorage.setItem("token", data.token);
+    navigate("/home");
+    setLoading(false);
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -71,68 +37,94 @@ export default function Login() {
   }
 
   async function handleDemo(type) {
-    const demoEmail = type === "admin" ? "admin@demo.com" : "buyer@demo.com";
-    const demoPassword = "demo1234"; // Remember the 8 characters!
-    await handleLogin(demoEmail, demoPassword);
+    await handleLogin(`${type}@demo.com`, "demo1234");
   }
 
   return (
-    <AuthLayout>
-      <form className={styles.form} onSubmit={handleSubmit}>
-        <Link to="/" className={styles.back}>
-          ← Back to home
-        </Link>
-        <h1 className={styles.title}>Welcome back</h1>
-        <p className={styles.sub}>Sign in to your wholesale account.</p>
+    <div className={styles.container}>
+      {/* Left Side - Form */}
+      <div className={styles.formSide}>
+        <div className={styles.card}>
+          <div className={styles.logo}>
+            <Command size={28} color="#6366f1" /> Service Desk
+          </div>
 
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
+          <h2>Welcome back</h2>
+          <p className={styles.subtitle}>Sign in to your account.</p>
 
-        {error && <p className={styles.error}>{error}</p>}
+          {error && <div className={styles.error}>{error}</div>}
 
-        <button type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Log in"}
-        </button>
+          <form className={styles.form} onSubmit={handleSubmit}>
+            <div className={styles.formGroup}>
+              <label>Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                placeholder="name@company.com"
+              />
+            </div>
 
-        <p className={styles.footer}>
-          New business? <Link to="/register">Create account</Link>
-        </p>
+            <div className={styles.formGroup}>
+              <label>Password</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                placeholder="••••••••"
+              />
+            </div>
 
-        {/* --- DEMO BUTTONS --- */}
-        <div className={styles.demoSection}>
-          <p className={styles.demoText}>Just exploring? Try the demo:</p>
-          <div className={styles.demoBtns}>
-            <button
-              type="button"
-              onClick={() => handleDemo("buyer")}
-              className={styles.demoBuyer}
-              disabled={loading}
-            >
-              🛍️ Demo Buyer
+            <button type="submit" disabled={loading}>
+              {loading ? "Signing in..." : "Sign in"}
             </button>
-            <button
-              type="button"
-              onClick={() => handleDemo("admin")}
-              className={styles.demoAdmin}
-              disabled={loading}
-            >
-              👑 Demo Admin
-            </button>
+          </form>
+
+          <p className={styles.footer}>
+            Don't have an account? <Link to="/register">Sign up</Link>
+          </p>
+
+          <div className={styles.demoSection}>
+            <p className={styles.demoText}>Try the demo</p>
+            <div className={styles.demoBtns}>
+              <button
+                type="button"
+                onClick={() => handleDemo("employee")}
+                disabled={loading}
+              >
+                Employee
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDemo("agent")}
+                disabled={loading}
+              >
+                Agent
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDemo("admin")}
+                disabled={loading}
+              >
+                Admin
+              </button>
+            </div>
           </div>
         </div>
-      </form>
-    </AuthLayout>
+      </div>
+
+      {/* Right Side - Graphic */}
+      <div className={styles.brandSide}>
+        <div className={styles.glassCard}>
+          <h1>Resolve tickets 10x faster.</h1>
+          <p>
+            The modern service desk for IT, HR, and Facilities. Built with
+            strict SLAs and real-time tracking.
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }

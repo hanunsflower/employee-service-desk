@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Sparkles, Boxes, ReceiptText, ShieldCheck } from "lucide-react";
+import { Sparkles, Headphones, ShieldCheck, HelpCircle } from "lucide-react";
 import styles from "./AuthLayout.module.css";
 
 export default function AuthLayout({ children }) {
@@ -7,19 +7,19 @@ export default function AuthLayout({ children }) {
     <div className={styles.wrap}>
       <aside className={styles.panel}>
         <Link to="/" className={styles.brand}>
-          Glow Wholesale
+          Service Desk
         </Link>
         <div>
-          <h2 className={styles.headline}>Wholesale cosmetics, made simple.</h2>
+          <h2 className={styles.headline}>Internal support, made simple.</h2>
           <ul className={styles.points}>
             <li>
-              <Boxes size={20} /> Live stock on every shade and size
+              <HelpCircle size={20} /> Submit and track requests
             </li>
             <li>
-              <ReceiptText size={20} /> Locked prices and clear invoices
+              <Headphones size={20} /> Fast resolution for your department
             </li>
             <li>
-              <ShieldCheck size={20} /> Approved business buyers only
+              <ShieldCheck size={20} /> Approved staff only
             </li>
           </ul>
         </div>

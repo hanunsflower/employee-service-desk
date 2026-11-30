@@ -1,71 +1,65 @@
 import { Link } from "react-router-dom";
 import {
   ClipboardCheck,
-  ShoppingBag,
-  ReceiptText,
-  Boxes,
-  Palette,
+  MessageSquare,
+  CheckCircle,
+  Clock,
   ShieldCheck,
-  FileText,
   History,
-  Truck,
-  Star,
+  LayoutDashboard,
+  Users,
+  Briefcase,
 } from "lucide-react";
 import styles from "./Landing.module.css";
-
-// Import your 3 images here
-import hero1 from "../assets/hero-1.avif";
-import hero2 from "../assets/hero-2.avif";
-import hero3 from "../assets/hero-3.avif";
 
 const steps = [
   {
     icon: ClipboardCheck,
-    title: "Apply for an account",
-    text: "Create an account. Our team reviews and approves every business buyer.",
+    title: "Submit a request",
+    text: "Employees log in and submit a request for IT, HR, or Facilities.",
   },
   {
-    icon: ShoppingBag,
-    title: "Browse and order",
-    text: "Pick shades and sizes, fill your cart, and choose pickup or delivery.",
+    icon: MessageSquare,
+    title: "Agent review",
+    text: "Your request is routed to the correct department queue for an agent to claim.",
   },
   {
-    icon: ReceiptText,
-    title: "Pay and receive",
-    text: "Send a bank or Telebirr reference. Once verified, your invoice is issued.",
+    icon: CheckCircle,
+    title: "Resolve and close",
+    text: "Track progress with SLA timers. Once resolved, you can confirm and close the ticket.",
   },
 ];
 
 const features = [
   {
-    icon: Boxes,
-    title: "Live stock",
-    text: "See what is available before you order. Stock is held for you at checkout.",
+    icon: Clock,
+    title: "SLA tracking",
+    text: "Every priority (urgent, high, medium, low) has a strict due date. Breached tickets are flagged.",
   },
   {
-    icon: Palette,
-    title: "Shades and sizes",
-    text: "Every variant has its own SKU, price and stock, so you order exactly what you need.",
+    icon: Briefcase,
+    title: "Department routing",
+    text: "Requests are automatically grouped by department so agents only see what they can fix.",
   },
   {
     icon: ShieldCheck,
-    title: "Approved buyers only",
-    text: "Wholesale pricing is visible only to verified businesses.",
+    title: "Strict access control",
+    text: "Admin approval is required for all accounts. Employees only see their own tickets.",
   },
   {
-    icon: FileText,
-    title: "Clear invoices",
-    text: "Prices are locked when you order, so your invoice never changes.",
+    icon: LayoutDashboard,
+    title: "Live dashboards",
+    text: "Admins can view overall workload, breached requests, and agent performance.",
   },
   {
     icon: History,
-    title: "Full audit trail",
-    text: "Every approval, payment and status change is recorded.",
+    title: "Full audit log",
+    text: "Every status change, claim, and comment is permanently recorded.",
   },
   {
-    icon: Truck,
-    title: "Pickup or delivery",
-    text: "Collect from our warehouse or have it delivered to your shop.",
+    icon: Users,
+    title: "Role-based views",
+    text: "Separate portals for Employees, Agents, and Admins.",
   },
 ];
 
@@ -73,7 +67,7 @@ export default function Landing() {
   return (
     <div className={styles.wrap}>
       <header className={styles.bar}>
-        <span className={styles.brand}>Glow Wholesale</span>
+        <span className={styles.brand}>Service Desk</span>
         <nav className={styles.actions}>
           <a href="#how" className={styles.anchor}>
             How it works
@@ -91,54 +85,58 @@ export default function Landing() {
       </header>
 
       <section className={styles.hero}>
-        <div className={styles.heroText}>
-          <p className={styles.tag}>B2B cosmetics supply</p>
-          <h1 className={styles.title}>
-            Wholesale cosmetics, ordered the <span>easy way</span>
-          </h1>
-          <p className={styles.lead}>
-            Live stock. Locked-in prices. Fast delivery. The easiest way for
-            salons and pharmacies to stock up on premium beauty products.
-          </p>
-          <div className={styles.cta}>
-            <Link to="/register" className={styles.create}>
-              Create account
-            </Link>
-            <Link to="/login" className={styles.ghost}>
-              Sign in
-            </Link>
-          </div>
-
-          <div className={styles.socialProof}>
-            <div className={styles.stars}>
-              <Star size={16} fill="currentColor" />
-              <Star size={16} fill="currentColor" />
-              <Star size={16} fill="currentColor" />
-              <Star size={16} fill="currentColor" />
-              <Star size={16} fill="currentColor" />
-            </div>
-            {/* UPDATED: Honest copy instead of "50+ salons" */}
-            <p>Built for salons, pharmacies, and beauty shops</p>
-          </div>
+        <p className={styles.tag}>Internal Support Portal</p>
+        <h1 className={styles.title}>
+          Fast, tracked support for <span>every department</span>
+        </h1>
+        <p className={styles.lead}>
+          Submit IT, HR, and Facilities requests. Our agents claim and resolve
+          tickets with strict SLA timers to keep the company running.
+        </p>
+        <div className={styles.cta}>
+          <Link to="/register" className={styles.create}>
+            Create account
+          </Link>
+          <Link to="/login" className={styles.ghost}>
+            Sign in
+          </Link>
         </div>
 
-        {/* New Dynamic Collage */}
-        <div className={styles.heroCollage}>
-          <div className={`${styles.collageImg} ${styles.imgMain}`}>
-            <img src={hero1} alt="Cosmetics palette" />
+        {/* Modern App Mockup */}
+        <div className={styles.mockup}>
+          <div className={styles.mockupHeader}>
+            <div className={styles.dot}></div>
+            <div className={styles.dot}></div>
+            <div className={styles.dot}></div>
           </div>
-          <div className={`${styles.collageImg} ${styles.imgTall}`}>
-            <img src={hero2} alt="Makeup brushes" />
-          </div>
-          <div className={`${styles.collageImg} ${styles.imgSmall}`}>
-            <img src={hero3} alt="Lipstick" />
-          </div>
-
-          {/* Floating Badge */}
-          <div className={styles.heroBadge}>
-            <Boxes size={18} />
-            {/* UPDATED: Removed "500+" */}
-            <span>Live stock tracking</span>
+          <div className={styles.mockupBody}>
+            <div className={styles.mockupRow} style={{ width: "80%" }}>
+              <Clock
+                size={16}
+                style={{ marginRight: "10px", color: "#4f46e5" }}
+              />
+              Ticket #1042 - WiFi is down on Floor 3
+            </div>
+            <div
+              className={styles.mockupRow}
+              style={{
+                width: "60%",
+                marginLeft: "10%",
+                background: "#e0e7ff",
+                borderColor: "#c7d2fe",
+                color: "#4f46e5",
+              }}
+            >
+              <CheckCircle size={16} style={{ marginRight: "10px" }} />
+              Assigned to IT Agent
+            </div>
+            <div className={styles.mockupRow} style={{ width: "70%" }}>
+              <ShieldCheck
+                size={16}
+                style={{ marginRight: "10px", color: "#10b981" }}
+              />
+              SLA Timer: 3 hours remaining
+            </div>
           </div>
         </div>
       </section>
@@ -146,9 +144,8 @@ export default function Landing() {
       <section id="how" className={styles.section}>
         <h2>How it works</h2>
         <div className={styles.steps}>
-          {steps.map((s, i) => (
+          {steps.map((s) => (
             <div key={s.title} className={styles.step}>
-              <span className={styles.num}>{i + 1}</span>
               <div className={styles.icon}>
                 <s.icon size={26} />
               </div>
@@ -160,7 +157,7 @@ export default function Landing() {
       </section>
 
       <section id="features" className={`${styles.section} ${styles.alt}`}>
-        <h2>Built for busy businesses</h2>
+        <h2>Built for internal support</h2>
         <div className={styles.features}>
           {features.map((f) => (
             <div key={f.title} className={styles.feature}>
@@ -174,32 +171,22 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* UPDATED: Honest stats instead of fake numbers */}
-      <section className={styles.stats}>
-        <div>
-          <strong>100%</strong>
-          <span>Wholesale pricing</span>
-        </div>
-        <div>
-          <strong>B2B</strong>
-          <span>Verified buyers only</span>
-        </div>
-        <div>
-          <strong>24/7</strong>
-          <span>Stock visibility</span>
-        </div>
-      </section>
-
       <section className={styles.final}>
-        <h2>Ready to place your first order?</h2>
-        <p>Registration is free. We approve new businesses quickly.</p>
-        <Link to="/register" className={styles.finalBtn}>
-          Create account
+        <h2>Need help from a team?</h2>
+        <p>
+          Log in to submit a new request or check the status of an existing one.
+        </p>
+        <Link
+          to="/login"
+          className={styles.create}
+          style={{ padding: "0.75rem 2rem", fontSize: "1rem" }}
+        >
+          Sign in to Portal
         </Link>
       </section>
 
       <footer className={styles.footer}>
-        © 2026 Glow Wholesale · Demo project for the Arrowstack internship
+        © 2026 Service Desk · Demo project for the Arrowstack internship
       </footer>
     </div>
   );

@@ -1,15 +1,28 @@
-import { Navigate } from "react-router-dom";
-import { getUser } from "../auth.js";
-import Landing from "./Landing.jsx";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { getUser } from "../auth";
 
 export default function Home() {
-  const user = getUser();
+  const navigate = useNavigate();
 
-  if (!user) {
-    return <Landing />;
-  }
-  if (user.role === "admin") {
-    return <Navigate to="/admin/buyers" />;
-  }
-  return <Navigate to="/products" />;
+  useEffect(() => {
+    const user = getUser();
+
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+
+    // Route based on role
+    if (user.role === "employee") navigate("/requests");
+    else if (user.role === "agent") navigate("/queue");
+    else if (user.role === "admin") navigate("/admin/users");
+    else navigate("/login"); // Fallback
+  }, [navigate]);
+
+  return (
+    <div style={{ padding: "2rem", textAlign: "center" }}>
+      Loading dashboard...
+    </div>
+  );
 }

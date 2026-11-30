@@ -3,7 +3,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import NavBar from "./components/NavBar";
 
 // Pages
-import Landing from "./pages/Landing"; // <-- Added Landing
+import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Home from "./pages/Home";
@@ -11,6 +11,7 @@ import NewRequest from "./pages/NewRequest";
 import MyRequests from "./pages/MyRequests";
 import Queue from "./pages/Queue";
 import AdminUsers from "./pages/AdminUsers";
+import RequestDetail from "./pages/RequestDetail"; // <-- MAKE SURE THIS IS HERE
 
 function AppLayout() {
   return (
@@ -26,13 +27,14 @@ function AppLayout() {
 function App() {
   return (
     <Routes>
-      {/* Root goes to Landing */}
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
       <Route element={<AppLayout />}>
         <Route path="/home" element={<Home />} />
+
+        {/* Employee Routes */}
         <Route
           path="/requests"
           element={
@@ -49,6 +51,8 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        {/* Agent Routes */}
         <Route
           path="/queue"
           element={
@@ -57,6 +61,8 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        {/* Admin Routes */}
         <Route
           path="/admin/users"
           element={
@@ -65,6 +71,9 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        {/* Detail Route (BOTH Employee and Agent can see it) */}
+        <Route path="/requests/:id" element={<RequestDetail />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

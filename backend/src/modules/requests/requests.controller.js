@@ -1,7 +1,19 @@
 import pool from '../../db/db.js';
-import { createRequestForUser, claimRequestForAgent, changeRequestStatus } from './requests.service.js';
+import { 
+  createRequestForUser, 
+  claimRequestForAgent, 
+  changeRequestStatus,
+  getRequestById,
+  getRequestComments,
+  addComment,
+  reassignRequest,        // <-- NEW
+  listAllRequests,        // <-- NEW
+  getAgentAssigned,       // <-- NEW
+  getDashboardStats
+} from './requests.service.js';
 
 const PRIORITIES = ['urgent', 'high', 'medium', 'low'];
+const STATUSES = ['open', 'assigned', 'in_progress', 'resolved', 'closed', 'cancelled'];
 
 export async function listCategories(req, res) {
   try {
@@ -21,18 +33,10 @@ export async function listCategories(req, res) {
 export async function createRequest(req, res) {
   const { categoryId, priority, title, description } = req.body ?? {};
 
-  if (!Number.isInteger(categoryId)) {
-    return res.status(400).json({ error: 'categoryId must be an integer' });
-  }
-  if (!PRIORITIES.includes(priority)) {
-    return res.status(400).json({ error: 'priority must be urgent, high, medium or low' });
-  }
-  if (typeof title !== 'string' || title.trim().length < 3 || title.length > 200) {
-    return res.status(400).json({ error: 'title must be 3 to 200 characters' });
-  }
-  if (typeof description !== 'string' || description.trim().length < 5) {
-    return res.status(400).json({ error: 'description must be at least 5 characters' });
-  }
+  if (!Number.isInteger(categoryId)) return res.status(400).json({ error: 'categoryId must be an integer' });
+  if (!PRIORITIES.includes(priority)) return res.status(400).json({ error: 'priority must be urgent, high, medium or low' });
+  if (typeof title !== 'string' || title.trim().length < 3 || title.length > 200) return res.status(400).json({ error: 'title must be 3 to 200 characters' });
+  if (typeof description !== 'string' || description.trim().length < 5) return res.status(400).json({ error: 'description must be at least 5 characters' });
 
   try {
     const request = await createRequestForUser(req.user.id, {
@@ -69,7 +73,6 @@ export async function listMyRequests(req, res) {
 
 export async function listQueue(req, res) {
   try {
-    // Only open requests of the agent's own department, most urgent deadline first
     const result = await pool.query(
       `SELECT r.id, r.title, r.description, r.priority, r.status, r.due_at, r.created_at,
               c.name AS category, u.full_name AS requester,
@@ -90,9 +93,7 @@ export async function listQueue(req, res) {
 
 export async function claimRequest(req, res) {
   const { id } = req.params;
-  if (!Number.isInteger(Number(id))) {
-    return res.status(400).json({ error: 'id must be a number' });
-  }
+  if (!Number.isInteger(Number(id))) return res.status(400).json({ error: 'id must be a number' });
 
   try {
     const claimed = await claimRequestForAgent(Number(id), {
@@ -107,24 +108,110 @@ export async function claimRequest(req, res) {
   }
 }
 
-const STATUSES = ['open', 'assigned', 'in_progress', 'resolved', 'closed', 'cancelled'];
-
 export async function changeStatus(req, res) {
   const { id } = req.params;
   const { status } = req.body ?? {};
 
-  if (!Number.isInteger(Number(id))) {
-    return res.status(400).json({ error: 'id must be a number' });
-  }
-  if (!STATUSES.includes(status)) {
-    return res.status(400).json({ error: `status must be one of: ${STATUSES.join(', ')}` });
-  }
+  if (!Number.isInteger(Number(id))) return res.status(400).json({ error: 'id must be a number' });
+  if (!STATUSES.includes(status)) return res.status(400).json({ error: `status must be one of: ${STATUSES.join(', ')}` });
 
   try {
     const updated = await changeRequestStatus(Number(id), req.user, status);
     res.json(updated);
   } catch (err) {
     if (err.status) return res.status(err.status).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: 'Server error' });
+  }
+}
+
+export async function getDetail(req, res) {
+  const { id } = req.params;
+  if (!Number.isInteger(Number(id))) return res.status(400).json({ error: 'id must be a number' });
+
+  try {
+    const request = await getRequestById(Number(id), req.user);
+    res.json(request);
+  } catch (err) {
+    if (err.status) return res.status(err.status).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: 'Server error' });
+  }
+}
+
+export async function listComments(req, res) {
+  const { id } = req.params;
+  if (!Number.isInteger(Number(id))) return res.status(400).json({ error: 'id must be a number' });
+
+  try {
+    const comments = await getRequestComments(Number(id), req.user);
+    res.json(comments);
+  } catch (err) {
+    if (err.status) return res.status(err.status).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: 'Server error' });
+  }
+}
+
+export async function postComment(req, res) {
+  const { id } = req.params;
+  const { body } = req.body ?? {};
+  if (!Number.isInteger(Number(id))) return res.status(400).json({ error: 'id must be a number' });
+
+  try {
+    const comment = await addComment(Number(id), req.user, body);
+    res.status(201).json(comment);
+  } catch (err) {
+    if (err.status) return res.status(err.status).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: 'Server error' });
+  }
+}
+
+// --- PIECE 3: ADMIN & AGENT LISTS ---
+
+export async function reassign(req, res) {
+  const { id } = req.params;
+  const { newAgentId } = req.body ?? {};
+
+  if (!Number.isInteger(Number(id))) return res.status(400).json({ error: 'id must be a number' });
+  if (!Number.isInteger(Number(newAgentId))) return res.status(400).json({ error: 'newAgentId must be a number' });
+
+  try {
+    const updated = await reassignRequest(Number(id), req.user, Number(newAgentId));
+    res.json(updated);
+  } catch (err) {
+    if (err.status) return res.status(err.status).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: 'Server error' });
+  }
+}
+
+export async function listAll(req, res) {
+  try {
+    const rows = await listAllRequests();
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Server error' });
+  }
+}
+
+export async function listAssigned(req, res) {
+  try {
+    const rows = await getAgentAssigned(req.user.id);
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Server error' });
+  }
+}
+
+export async function dashboard(req, res) {
+  try {
+    const stats = await getDashboardStats();
+    res.json(stats);
+  } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Server error' });
   }

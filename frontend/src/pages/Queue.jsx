@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { api } from "../api";
 import styles from "./Queue.module.css";
 
@@ -6,6 +7,7 @@ export default function Queue() {
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   const fetchQueue = async () => {
     setLoading(true);
@@ -22,12 +24,12 @@ export default function Queue() {
     fetchQueue();
   }, []);
 
-  const handleClaim = async (id) => {
+  const handleClaim = async (e, id) => {
+    e.stopPropagation();
     setError("");
     const res = await api("POST", `/api/requests/${id}/claim`);
 
     if (res.ok) {
-      // Refresh the queue after a successful claim
       fetchQueue();
     } else {
       setError(res.data?.error || "Could not claim request");
@@ -55,6 +57,8 @@ export default function Queue() {
             <div
               key={ticket.id}
               className={`${styles.card} ${ticket.breached ? styles.breached : ""}`}
+              onClick={() => navigate(`/requests/${ticket.id}`)}
+              style={{ cursor: "pointer" }}
             >
               <div className={styles.cardHeader}>
                 <h3>{ticket.title}</h3>
@@ -79,7 +83,7 @@ export default function Queue() {
               <p className={styles.desc}>{ticket.description}</p>
 
               <button
-                onClick={() => handleClaim(ticket.id)}
+                onClick={(e) => handleClaim(e, ticket.id)}
                 className={styles.claimBtn}
               >
                 Claim Request

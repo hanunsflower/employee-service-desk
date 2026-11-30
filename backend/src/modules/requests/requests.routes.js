@@ -6,7 +6,14 @@ import {
   listMyRequests,
   listQueue,
   claimRequest,
-  changeStatus, // <-- Ensure this is imported from the controller
+  changeStatus,
+  getDetail,
+  listComments,
+  postComment,
+  reassign,
+  listAll,
+  listAssigned,
+  dashboard
 } from './requests.controller.js';
 
 const router = Router();
@@ -19,11 +26,20 @@ router.get('/', requireAuth, requireRole('employee'), listMyRequests);
 
 // Agent
 router.get('/queue', requireAuth, requireRole('agent'), listQueue);
+router.get('/assigned', requireAuth, requireRole('agent'), listAssigned);
 
-// --- MOVED THIS ROUTE UP TO PREVENT 404 CONFLICTS ---
+// Status & Claim
 router.patch('/:id/status', requireAuth, requireRole('employee', 'agent'), changeStatus);
-
-// --- CLAIM ROUTE ---
 router.post('/:id/claim', requireAuth, requireRole('agent'), claimRequest);
+
+// Admin
+router.patch('/:id/reassign', requireAuth, requireRole('admin'), reassign);
+router.get('/all', requireAuth, requireRole('admin'), listAll);
+router.get('/dashboard', requireAuth, requireRole('admin'), dashboard);
+
+// Detail & Comments (Keep these at the bottom so they don't shadow the static routes above)
+router.get('/:id', requireAuth, getDetail);
+router.get('/:id/comments', requireAuth, listComments);
+router.post('/:id/comments', requireAuth, postComment);
 
 export default router;

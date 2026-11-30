@@ -1,5 +1,5 @@
 import pool from '../../db/db.js';
-import { createRequestForUser, claimRequestForAgent } from './requests.service.js';
+import { createRequestForUser, claimRequestForAgent, changeRequestStatus } from './requests.service.js';
 
 const PRIORITIES = ['urgent', 'high', 'medium', 'low'];
 
@@ -100,6 +100,29 @@ export async function claimRequest(req, res) {
       departmentId: req.user.departmentId,
     });
     res.json(claimed);
+  } catch (err) {
+    if (err.status) return res.status(err.status).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: 'Server error' });
+  }
+}
+
+const STATUSES = ['open', 'assigned', 'in_progress', 'resolved', 'closed', 'cancelled'];
+
+export async function changeStatus(req, res) {
+  const { id } = req.params;
+  const { status } = req.body ?? {};
+
+  if (!Number.isInteger(Number(id))) {
+    return res.status(400).json({ error: 'id must be a number' });
+  }
+  if (!STATUSES.includes(status)) {
+    return res.status(400).json({ error: `status must be one of: ${STATUSES.join(', ')}` });
+  }
+
+  try {
+    const updated = await changeRequestStatus(Number(id), req.user, status);
+    res.json(updated);
   } catch (err) {
     if (err.status) return res.status(err.status).json({ error: err.message });
     console.error(err);

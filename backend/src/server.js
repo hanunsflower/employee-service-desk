@@ -3,6 +3,7 @@ import cors from 'cors';
 import pool from './db/db.js';
 import authRouter from './modules/auth/auth.routes.js';
 import adminRouter from './modules/admin/admin.routes.js';
+import requestsRouter from './modules/requests/requests.routes.js';
 
 const app = express();
 
@@ -24,6 +25,6 @@ app.get('/health', async (req, res) => {
 
 app.use('/api/auth', authRouter);
 app.use('/api/admin', adminRouter);
-
+app.use('/api/requests', requestsRouter);
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log(`API running on http://localhost:${port}`));

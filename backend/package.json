@@ -9,7 +9,9 @@
   "migrate": "node --env-file=.env src/migrate.js",
   "migrate:test": "node --env-file=.env --env-file=.env.test src/migrate.js",
   "start:test": "node --env-file=.env --env-file=.env.test src/server.js",
-  "test": "node --env-file=.env --env-file=.env.test --test"
+  "test": "node --env-file=.env --env-file=.env.test --test",
+  "migrate:prod": "node src/migrate.js",
+"seed:prod": "node src/seed-prod-admin.js"
 },
   "keywords": [],
   "author": "",

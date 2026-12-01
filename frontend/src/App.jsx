@@ -10,8 +10,11 @@ import Home from "./pages/Home";
 import NewRequest from "./pages/NewRequest";
 import MyRequests from "./pages/MyRequests";
 import Queue from "./pages/Queue";
+import MyAssigned from "./pages/MyAssigned";
 import AdminUsers from "./pages/AdminUsers";
-import RequestDetail from "./pages/RequestDetail"; // <-- MAKE SURE THIS IS HERE
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminAllRequests from "./pages/AdminAllRequests";
+import RequestDetail from "./pages/RequestDetail";
 
 function AppLayout() {
   return (
@@ -61,6 +64,14 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/assigned"
+          element={
+            <ProtectedRoute role="agent">
+              <MyAssigned />
+            </ProtectedRoute>
+          }
+        />
 
         {/* Admin Routes */}
         <Route
@@ -71,8 +82,24 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/admin/dashboard"
+          element={
+            <ProtectedRoute role="admin">
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/all"
+          element={
+            <ProtectedRoute role="admin">
+              <AdminAllRequests />
+            </ProtectedRoute>
+          }
+        />
 
-        {/* Detail Route (BOTH Employee and Agent can see it) */}
+        {/* Shared Detail Route (Accessible by Employee, Agent, and Admin) */}
         <Route path="/requests/:id" element={<RequestDetail />} />
       </Route>
 

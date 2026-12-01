@@ -20,14 +20,30 @@ export default function NavBar() {
       </div>
 
       <div className={styles.links}>
+        {/* Employee Links */}
         {user.role === "employee" && (
           <>
             <Link to="/requests">My Requests</Link>
             <Link to="/requests/new">New Request</Link>
           </>
         )}
-        {user.role === "agent" && <Link to="/queue">Department Queue</Link>}
-        {user.role === "admin" && <Link to="/admin/users">Manage Users</Link>}
+
+        {/* Agent Links */}
+        {user.role === "agent" && (
+          <>
+            <Link to="/queue">Department Queue</Link>
+            <Link to="/assigned">My Assigned</Link>
+          </>
+        )}
+
+        {/* Admin Links */}
+        {user.role === "admin" && (
+          <>
+            <Link to="/admin/dashboard">Dashboard</Link>
+            <Link to="/admin/users">Manage Users</Link>
+            <Link to="/admin/all">All Requests</Link>
+          </>
+        )}
       </div>
 
       <div className={styles.userSection}>

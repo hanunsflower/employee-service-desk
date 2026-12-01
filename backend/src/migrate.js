@@ -2,19 +2,15 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
-import dotenv from 'dotenv';
-
-// Load .env file
-dotenv.config();
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'migrations');
 
 // ==========================================
 // ⚠️ CHANGE THESE 3 VALUES TO MATCH YOUR CPANEL DB
 // ==========================================
-const DB_USER = "reyhanah_sdapp";     // e.g., "reyhanah_admin"
+const DB_USER = "YOUR_CPANEL_DB_USER";     // e.g., "reyhanah_admin"
 const DB_HOST = "localhost";               // usually "localhost" on cPanel
-const DB_NAME = "reyhanah_servicedesk";     // e.g., "reyhanah_servicedesk"
+const DB_NAME = "YOUR_CPANEL_DB_NAME";     // e.g., "reyhanah_servicedesk"
 // ==========================================
 
 // Your URL-encoded password
@@ -25,17 +21,12 @@ const connectionString = `postgres://${DB_USER}:${ENCODED_PASSWORD}@${DB_HOST}:5
 
 // Create a fresh pool JUST for migrations
 const pool = new pg.Pool({
-  // If cPanel gives us a valid DATABASE_URL, use it. Otherwise, use our hardcoded string.
-  connectionString: process.env.DATABASE_URL && process.env.DATABASE_URL !== '*****REDACTED*****' 
-    ? process.env.DATABASE_URL 
-    : connectionString,
-  // Set to true if your DB requires SSL (like Render). Set to false for local cPanel.
+  connectionString: connectionString,
   ssl: false 
 });
 
 const client = await pool.connect();
 try {
-  // The table that remembers which files already ran
   await client.query(`
     CREATE TABLE IF NOT EXISTS schema_migrations (
       name       TEXT PRIMARY KEY,
@@ -47,11 +38,11 @@ try {
   const done = new Set(applied.rows.map((r) => r.name));
 
   for (const file of files) {
-    if (done.has(file)) continue;               // already applied, skip
+    if (done.has(file)) continue;
 
     const sql = await readFile(path.join(dir, file), 'utf8');
     try {
-      await client.query('BEGIN');              // each file is all-or-nothing
+      await client.query('BEGIN');
       await client.query(sql);
       await client.query('INSERT INTO schema_migrations (name) VALUES ($1)', [file]);
       await client.query('COMMIT');

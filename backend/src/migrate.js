@@ -8,9 +8,9 @@ const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'migra
 // ==========================================
 // ⚠️ CHANGE THESE 3 VALUES TO MATCH YOUR CPANEL DB
 // ==========================================
-const DB_USER = "YOUR_CPANEL_DB_USER";     // e.g., "reyhanah_admin"
+const DB_USER = "reyhanah_sdapp";     // e.g., "reyhanah_admin"
 const DB_HOST = "localhost";               // usually "localhost" on cPanel
-const DB_NAME = "YOUR_CPANEL_DB_NAME";     // e.g., "reyhanah_servicedesk"
+const DB_NAME = "reyhanah_servicedesk";     // e.g., "reyhanah_servicedesk"
 // ==========================================
 
 // Your URL-encoded password

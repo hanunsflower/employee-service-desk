@@ -22,8 +22,12 @@ export default function AdminAllRequests() {
       ["Ticket ID", "Title", "Requester", "Department", "Status", "Priority", "Assignee", "Due date", "SLA breached"],
       ...filtered.map((req) => [`REQ-${String(req.id).padStart(4, "0")}`, req.title, req.requester_name, req.department, req.status, req.priority, req.assignee_name || "Unassigned", new Date(req.due_at).toISOString(), req.breached ? "Yes" : "No"]),
     ];
-    const csv = rows.map((row) => row.map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
-    const blob = new Blob(["\\uFEFF", csv], { type: "text/csv;charset=utf-8;" });
+    const csv = rows.map((row) => row.map((value) => {
+      const raw = String(value ?? "");
+      const safe = /^[=+\\-@]/.test(raw) ? `'${raw}` : raw;
+      return `"${safe.replace(/"/g, '""')}"`;
+    }).join(",")).join("\r\n");
+    const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;

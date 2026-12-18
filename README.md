@@ -91,7 +91,7 @@ VITE_API_URL=http://localhost:3000 npm run dev
 
 ## Demo accounts for local development
 
-The demo seed script is intentionally disabled when `NODE_ENV=production`. Set a unique local-only password before running it. For local Vite development only, copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_ENABLE_DEMO_AUTH=true` to show the demo sign-in shortcuts:
+The demo seed script is intentionally disabled when `NODE_ENV=production`. Set a unique local-only password before running it. For local Vite development only, copy `frontend/.env.example` to `frontend/.env.local`, set `VITE_ENABLE_DEMO_AUTH=true`, and set `VITE_DEMO_PASSWORD` to the same local-only password used for `DEMO_SEED_PASSWORD` when running the demo seed script. This shows the demo sign-in shortcuts:
 
 ```bash
 cd backend
@@ -99,6 +99,10 @@ DEMO_SEED_PASSWORD='use-a-unique-local-password' npm run seed:dev
 ```
 
 The script creates local demo users for the employee, agent and administrator roles. Do not use demo credentials or demo accounts in a production environment.
+
+## Continuous integration
+
+The GitHub Actions workflow in `.github/workflows/ci.yml` provisions PostgreSQL, applies migrations, runs backend integration tests, and builds the frontend on pushes and pull requests.
 
 ## Tests
 

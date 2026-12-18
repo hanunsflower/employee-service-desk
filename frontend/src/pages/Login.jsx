@@ -37,7 +37,8 @@ export default function Login() {
   }
 
   async function handleDemo(type) {
-    await handleLogin(`${type}@demo.local`, "demo1234");
+    if (!import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_AUTH !== "true") return;
+    await handleLogin(`${type}@demo.local`, import.meta.env.VITE_DEMO_PASSWORD || "");
   }
 
   return (

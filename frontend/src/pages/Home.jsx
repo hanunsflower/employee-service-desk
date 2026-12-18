@@ -16,7 +16,7 @@ export default function Home() {
     // Route based on role
     if (user.role === "employee") navigate("/requests");
     else if (user.role === "agent") navigate("/queue");
-    else if (user.role === "admin") navigate("/admin/users");
+    else if (user.role === "admin") navigate("/admin/dashboard");
     else navigate("/login"); // Fallback
   }, [navigate]);
 

@@ -38,12 +38,14 @@ describe('Request Detail and Comments', () => {
   it('hides the detail and comments from agents in other departments (404)', async () => {
     const detail = await api('GET', `/api/requests/${requestId}`, { token: otherDepartmentAgent.token });
     const comments = await api('GET', `/api/requests/${requestId}/comments`, { token: otherDepartmentAgent.token });
+    const activity = await api('GET', `/api/requests/${requestId}/activity`, { token: otherDepartmentAgent.token });
     const post = await api('POST', `/api/requests/${requestId}/comments`, {
       token: otherDepartmentAgent.token,
       body: { body: 'This should not be allowed.' },
     });
     assert.equal(detail.status, 404);
     assert.equal(comments.status, 404);
+    assert.equal(activity.status, 404);
     assert.equal(post.status, 404);
   });
 

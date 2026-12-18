@@ -11,20 +11,23 @@ export default function RequestDetail() {
 
   const [request, setRequest] = useState(null);
   const [comments, setComments] = useState([]);
+  const [activity, setActivity] = useState([]);
   const [newComment, setNewComment] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const fetchData = async () => {
     setLoading(true);
-    const [reqRes, commentRes] = await Promise.all([
+    const [reqRes, commentRes, activityRes] = await Promise.all([
       api("GET", `/api/requests/${id}`),
       api("GET", `/api/requests/${id}/comments`),
+      api("GET", `/api/requests/${id}/activity`),
     ]);
 
     if (reqRes.ok) {
       setRequest(reqRes.data);
       if (commentRes.ok) setComments(commentRes.data);
+      if (activityRes.ok) setActivity(activityRes.data);
     } else {
       setError(reqRes.data?.error || "Could not load request");
     }
@@ -127,6 +130,24 @@ export default function RequestDetail() {
                 {request.assignee_name || "Unassigned"}
               </li>
             </ul>
+          </div>
+
+          <div className={styles.card}>
+            <h3>Activity history</h3>
+            {activity.length === 0 ? <p className={styles.emptyText}>No activity recorded yet.</p> : (
+              <div className={styles.timeline}>
+                {activity.map((item) => (
+                  <div className={styles.timelineItem} key={item.id}>
+                    <span className={styles.timelineDot}/>
+                    <div className={styles.timelineContent}>
+                      <strong>{item.action.replaceAll("_", " ")}</strong>
+                      <p>{item.actor_name || "System"}{item.actor_role ? ` · ${item.actor_role}` : ""}</p>
+                      <time>{new Date(item.created_at).toLocaleString()}</time>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Action Buttons */}

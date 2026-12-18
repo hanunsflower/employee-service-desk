@@ -20,6 +20,12 @@ export default function RequestDetail() {
   const [posting, setPosting] = useState(false);
   const [error, setError] = useState("");
   const [commentError, setCommentError] = useState("");
+  const [clock, setClock] = useState(Date.now());
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setClock(Date.now()), 30_000);
+    return () => window.clearInterval(interval);
+  }, []);
 
   const fetchData = useCallback(async (showLoader = true) => {
     if (showLoader) setLoading(true);
@@ -71,6 +77,14 @@ export default function RequestDetail() {
   const backPath = isEmployee ? "/requests" : isAgent ? "/queue" : "/admin/all";
   const activeStage = stages.indexOf(request.status);
   const isCancelled = request.status === "cancelled";
+  const isSlaActive = !["resolved", "closed", "cancelled"].includes(request.status);
+  const remainingMs = new Date(request.due_at).getTime() - clock;
+  const isOverdue = isSlaActive && remainingMs < 0;
+  const absoluteMinutes = Math.floor(Math.abs(remainingMs) / 60_000);
+  const daysLeft = Math.floor(absoluteMinutes / 1440);
+  const hoursLeft = Math.floor((absoluteMinutes % 1440) / 60);
+  const minutesLeft = absoluteMinutes % 60;
+  const countdown = daysLeft > 0 ? `${daysLeft}d ${hoursLeft}h` : hoursLeft > 0 ? `${hoursLeft}h ${minutesLeft}m` : `${minutesLeft}m`;
 
   return (
     <div className={styles.container}>
@@ -82,13 +96,13 @@ export default function RequestDetail() {
           <div className={styles.badges}>
             <span className={`${styles.statusBadge} ${styles["status_" + request.status] || ""}`}>{request.status.replace("_", " ")}</span>
             <span className={`${styles.priorityBadge} ${styles["priority_" + request.priority] || ""}`}>{request.priority} priority</span>
-            {request.breached && <span className={styles.breachBadge}><ShieldAlert size={13}/> SLA breached</span>}
+            {(request.breached || isOverdue) && <span className={styles.breachBadge}><ShieldAlert size={13}/> SLA breached</span>}
           </div>
         </div>
-        <div className={styles.dueCard}>
-          <span><CalendarClock size={15}/> RESPONSE DEADLINE</span>
-          <strong>{new Date(request.due_at).toLocaleDateString([], {month:"short",day:"numeric",year:"numeric"})}</strong>
-          <small>{new Date(request.due_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</small>
+        <div className={`${styles.dueCard} ${isOverdue ? styles.dueOverdue : ""}`}>
+          <span><CalendarClock size={15}/> {isSlaActive ? isOverdue ? "OVERDUE BY" : "TIME REMAINING" : "TARGET DEADLINE"}</span>
+          <strong>{isSlaActive ? countdown : new Date(request.due_at).toLocaleDateString([], {month:"short",day:"numeric",year:"numeric"})}</strong>
+          <small>{isSlaActive ? isOverdue ? "Past the target deadline" : "Until target deadline" : "SLA clock stopped"}</small>
         </div>
       </header>
 

@@ -30,3 +30,15 @@ Set up a separate test database and test API on port 3101 for Project 2. Claim t
 
 
 Built Admin Reassign (with same-department validation), Admin Dashboard (workload + breached count), Admin All Requests list, and Agent My Assigned list. 24 total backend tests passing.
+
+## Upgrade work: RelayDesk experience
+- Created a dedicated enhancement branch to preserve the existing mainline while the product is upgraded.
+- Reworked the global design tokens, navigation, public landing page, admin dashboard, request list, department queue, assigned work, request form, approvals and request detail experience.
+- Added client-side search and status/priority filters to employee, agent and administrator request views.
+- Added request progress visualization and a chronological audit activity timeline. New comments now create audit events.
+- Tightened request detail, comments and activity access so agents cannot cross department boundaries.
+- Fixed request list data contracts for employee assignee names, descriptions and agent requester names.
+- Removed unused B2B-era product/admin components and empty frontend artifacts.
+- Replaced embedded database credentials and predictable demo seed passwords with environment-based configuration; production seed now creates only an explicitly configured administrator.
+- Added a root README and environment setup guidance.
+- Added regression coverage for cross-department detail/comment/activity access and comment audit events.

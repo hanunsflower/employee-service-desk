@@ -37,7 +37,8 @@ export default function Login() {
   }
 
   async function handleDemo(type) {
-    await handleLogin(`${type}@demo.com`, "demo1234");
+    if (!import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_AUTH !== "true") return;
+    await handleLogin(`${type}@demo.local`, import.meta.env.VITE_DEMO_PASSWORD || "");
   }
 
   return (
@@ -46,7 +47,7 @@ export default function Login() {
       <div className={styles.formSide}>
         <div className={styles.card}>
           <div className={styles.logo}>
-            <Command size={28} color="#6366f1" /> Service Desk
+            <Command size={28} color="#6366f1" /> RelayDesk
           </div>
 
           <h2>Welcome back</h2>
@@ -86,32 +87,16 @@ export default function Login() {
             Don't have an account? <Link to="/register">Sign up</Link>
           </p>
 
-          <div className={styles.demoSection}>
-            <p className={styles.demoText}>Try the demo</p>
-            <div className={styles.demoBtns}>
-              <button
-                type="button"
-                onClick={() => handleDemo("employee")}
-                disabled={loading}
-              >
-                Employee
-              </button>
-              <button
-                type="button"
-                onClick={() => handleDemo("agent")}
-                disabled={loading}
-              >
-                Agent
-              </button>
-              <button
-                type="button"
-                onClick={() => handleDemo("admin")}
-                disabled={loading}
-              >
-                Admin
-              </button>
+          {import.meta.env.DEV && import.meta.env.VITE_ENABLE_DEMO_AUTH === "true" && (
+            <div className={styles.demoSection}>
+              <p className={styles.demoText}>Local development demo</p>
+              <div className={styles.demoBtns}>
+                <button type="button" onClick={() => handleDemo("employee")} disabled={loading}>Employee</button>
+                <button type="button" onClick={() => handleDemo("agent")} disabled={loading}>Agent</button>
+                <button type="button" onClick={() => handleDemo("admin")} disabled={loading}>Admin</button>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
 

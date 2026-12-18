@@ -9,6 +9,7 @@ import {
   changeStatus,
   getDetail,
   listComments,
+  listActivity,
   postComment,
   reassign,
   listAll,
@@ -41,5 +42,6 @@ router.get('/dashboard', requireAuth, requireRole('admin'), dashboard);
 router.get('/:id', requireAuth, getDetail);
 router.get('/:id/comments', requireAuth, listComments);
 router.post('/:id/comments', requireAuth, postComment);
+router.get('/:id/activity', requireAuth, listActivity);
 
 export default router;

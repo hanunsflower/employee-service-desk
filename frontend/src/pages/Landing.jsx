@@ -67,7 +67,7 @@ export default function Landing() {
   return (
     <div className={styles.wrap}>
       <header className={styles.bar}>
-        <span className={styles.brand}>Service Desk</span>
+        <span className={styles.brand}>RelayDesk</span>
         <nav className={styles.actions}>
           <a href="#how" className={styles.anchor}>
             How it works
@@ -186,7 +186,7 @@ export default function Landing() {
       </section>
 
       <footer className={styles.footer}>
-        © 2026 Service Desk · Demo project for the Arrowstack internship
+        © 2026 RelayDesk · Demo project for the Arrowstack internship
       </footer>
     </div>
   );

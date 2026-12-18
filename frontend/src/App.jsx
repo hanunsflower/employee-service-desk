@@ -18,9 +18,9 @@ import RequestDetail from "./pages/RequestDetail";
 
 function AppLayout() {
   return (
-    <div>
+    <div className="app-shell">
       <NavBar />
-      <main style={{ padding: "2rem", maxWidth: "1200px", margin: "0 auto" }}>
+      <main className="app-main">
         <Outlet />
       </main>
     </div>
@@ -100,7 +100,14 @@ function App() {
         />
 
         {/* Shared Detail Route (Accessible by Employee, Agent, and Admin) */}
-        <Route path="/requests/:id" element={<RequestDetail />} />
+        <Route
+          path="/requests/:id"
+          element={
+            <ProtectedRoute>
+              <RequestDetail />
+            </ProtectedRoute>
+          }
+        />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

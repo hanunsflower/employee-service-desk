@@ -160,7 +160,7 @@ export async function getRequestById(requestId, user) {
   const client = await pool.connect();
   try {
     const result = await client.query(
-      `SELECT r.id, r.title, r.description, r.priority, r.status, r.due_at, r.created_at, 
+      `SELECT r.id, r.title, r.description, r.priority, r.status, r.due_at, r.created_at, r.department_id, 
               c.name AS category, d.name AS department, 
               req.full_name AS requester_name, req.id AS requester_id,
               ag.full_name AS assignee_name, ag.id AS assignee_id,
@@ -177,7 +177,13 @@ export async function getRequestById(requestId, user) {
     const row = result.rows[0];
     if (!row) throw httpError(404, 'Request not found');
 
-    if (user.role === 'employee' && Number(row.requester_id) !== Number(user.id)) {
+    // Employees may only access their own requests. Agents are restricted to
+    // requests belonging to their department, even when an ID is guessed.
+    // Admins retain cross-department visibility for operational oversight.
+    if (
+      (user.role === 'employee' && Number(row.requester_id) !== Number(user.id)) ||
+      (user.role === 'agent' && Number(row.department_id) !== Number(user.departmentId))
+    ) {
       throw httpError(404, 'Request not found');
     }
 
@@ -224,6 +230,12 @@ export async function addComment(requestId, user, body) {
        VALUES ($1, $2, $3)
        RETURNING id, body, created_at`,
       [Number(requestId), Number(user.id), body.trim()]
+    );
+
+    await client.query(
+      `INSERT INTO audit_logs (actor_id, action, entity, entity_id, details)
+       VALUES ($1, 'request_comment_added', 'request', $2, $3::jsonb)`,
+      [Number(user.id), Number(requestId), JSON.stringify({ commentId: result.rows[0].id })]
     );
 
     await client.query('COMMIT');
@@ -358,6 +370,26 @@ export async function getDashboardStats() {
       breachedCount: breached.rows[0].count,
       agentWorkload: workload.rows,
     };
+  } finally {
+    client.release();
+  }
+}
+
+export async function getRequestActivity(requestId, user) {
+  await getRequestById(requestId, user);
+
+  const client = await pool.connect();
+  try {
+    const result = await client.query(
+      `SELECT a.id, a.action, a.details, a.created_at,
+              u.full_name AS actor_name, u.role AS actor_role
+       FROM audit_logs a
+       LEFT JOIN users u ON u.id = a.actor_id
+       WHERE a.entity = 'request' AND a.entity_id = $1
+       ORDER BY a.created_at ASC, a.id ASC`,
+      [Number(requestId)]
+    );
+    return result.rows;
   } finally {
     client.release();
   }

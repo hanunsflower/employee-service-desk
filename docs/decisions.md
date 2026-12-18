@@ -37,3 +37,18 @@
 *   **Context:** To test the app, the examiner needs to switch between Employee, Agent, and Admin multiple times.
 *   **Decision:** Added one-click demo login buttons to the Login page that automatically authenticate the demo users without typing.
 *   **Rationale:** It drastically speeds up the grading and viva process. The examiner doesn't have to remember passwords or emails, they can just click through the roles to see the different screens.
+
+## Decision: RelayDesk experience and audit trail
+- **Decision:** Standardized the product identity as RelayDesk and introduced a shared visual system across employee, agent and administrator screens.
+- **Why:** Each role should feel like part of one coherent service platform, with consistent navigation, status language, responsive layouts and accessible interaction states.
+- **Trade-off:** Existing page-level styles are being migrated incrementally rather than replaced with a new UI framework.
+
+## Decision: Department-scoped request visibility
+- **Decision:** Request detail, comments and activity history enforce the agent's department boundary at the service layer. Employees remain limited to their own requests; administrators retain cross-department visibility.
+- **Why:** Frontend route restrictions are not a security boundary. Authorization must be checked by the API for every resource read.
+- **Trade-off:** Agents cannot inspect tickets outside their department, even if they know a request ID.
+
+## Decision: Environment-only deployment credentials
+- **Decision:** Database connection strings, administrator seed credentials and local demo passwords are supplied through environment variables. Production seed creates only the configured administrator.
+- **Why:** Public source code must not contain production credentials or predictable production demo accounts.
+- **Trade-off:** Deployment requires explicit environment configuration and any previously exposed credentials must be rotated.

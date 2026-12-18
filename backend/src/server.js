@@ -7,16 +7,20 @@ import requestsRouter from './modules/requests/requests.routes.js';
 
 const app = express();
 
-const allowedOrigins = [
+const allowedOrigins = new Set([
   'http://localhost:5174',
-  'https://desk.reyhanahamza.com'
-];
+  'http://localhost:5173',
+  ...(process.env.CORS_ORIGIN || 'https://desk.reyhanahamza.com')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+]);
 
 app.use(cors({
   origin: function (origin, callback) {
     // Allow requests with no origin (like mobile apps or curl requests)
     if (!origin) return callback(null, true);
-    if (allowedOrigins.indexOf(origin) === -1) {
+    if (!allowedOrigins.has(origin)) {
       var msg = 'The CORS policy for this site does not allow access from the specified Origin.';
       return callback(new Error(msg), false);
     }

@@ -37,7 +37,21 @@ export default function Login() {
     }
   }
 
-  async function handleDemo(role) {\n    setError("");\n    setLoading(true);\n    try {\n      const { ok, data } = await api("POST", "/api/auth/demo", { role });\n      if (!ok) { setError(data?.error || "Demo workspace is unavailable."); return; }\n      localStorage.setItem("token", data.token);\n      localStorage.setItem("isDemoSession", "true");\n      navigate("/home");\n    } catch {\n      setError("Unable to open the demo workspace. Please try again.");\n    } finally { setLoading(false); }\n  }\n\n  async function handleSubmit(e) {
+  async function handleDemo(role) {
+    setError("");
+    setLoading(true);
+    try {
+      const { ok, data } = await api("POST", "/api/auth/demo", { role });
+      if (!ok) { setError(data?.error || "Demo workspace is unavailable."); return; }
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("isDemoSession", "true");
+      navigate("/home");
+    } catch {
+      setError("Unable to open the demo workspace. Please try again.");
+    } finally { setLoading(false); }
+  }
+
+  async function handleSubmit(e) {
     e.preventDefault();
     await handleLogin(email, password);
   }
@@ -61,7 +75,7 @@ export default function Login() {
             <div className={styles.demoHeading}><span>EXPLORE THE DEMO</span><span>3 ROLE VIEWS</span></div>
             <p className={styles.demoIntro}>Choose a workspace to try. Demo access is available to visitors.</p>
             <div className={styles.demoCards}>
-              {demoRoles.map(({role,label,email:demoEmail,icon:Icon,description}) => (
+              {demoRoles.map(({role,label,icon:Icon,description}) => (
                 <button className={styles.demoCard} key={role} type="button" disabled={loading} onClick={() => handleDemo(role)}>
                   <span className={styles.demoIcon}><Icon size={18}/></span>
                   <span className={styles.demoCopy}><b>{label}</b><small>{description}</small></span>

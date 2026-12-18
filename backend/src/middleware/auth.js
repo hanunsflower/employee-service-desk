@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import { getPool } from '../db/db.js';
 
 // 1. Is the person logged in?
 export function requireAuth(req, res, next) {
@@ -10,9 +11,11 @@ export function requireAuth(req, res, next) {
   }
 
   try {
-    req.user = jwt.verify(token, process.env.JWT_SECRET); // { id, role, iat, exp }
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    req.db = getPool(req.user.demo === true);
     next();
   } catch (err) {
+    if (err.status === 503) return res.status(503).json({ error: err.message });
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
 }

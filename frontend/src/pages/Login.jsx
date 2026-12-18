@@ -16,7 +16,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const demoPassword = import.meta.env.VITE_DEMO_PASSWORD || "";
+
 
   async function handleLogin(loginEmail, loginPassword) {
     setError("");
@@ -37,7 +37,7 @@ export default function Login() {
     }
   }
 
-  async function handleSubmit(e) {
+  async function handleDemo(role) {\n    setError("");\n    setLoading(true);\n    try {\n      const { ok, data } = await api("POST", "/api/auth/demo", { role });\n      if (!ok) { setError(data?.error || "Demo workspace is unavailable."); return; }\n      localStorage.setItem("token", data.token);\n      localStorage.setItem("isDemoSession", "true");\n      navigate("/home");\n    } catch {\n      setError("Unable to open the demo workspace. Please try again.");\n    } finally { setLoading(false); }\n  }\n\n  async function handleSubmit(e) {
     e.preventDefault();
     await handleLogin(email, password);
   }
@@ -62,14 +62,14 @@ export default function Login() {
             <p className={styles.demoIntro}>Choose a workspace to try. Demo access is available to visitors.</p>
             <div className={styles.demoCards}>
               {demoRoles.map(({role,label,email:demoEmail,icon:Icon,description}) => (
-                <button className={styles.demoCard} key={role} type="button" disabled={loading || !demoPassword} onClick={() => handleLogin(demoEmail,demoPassword)}>
+                <button className={styles.demoCard} key={role} type="button" disabled={loading} onClick={() => handleDemo(role)}>
                   <span className={styles.demoIcon}><Icon size={18}/></span>
                   <span className={styles.demoCopy}><b>{label}</b><small>{description}</small></span>
                   <span className={styles.demoArrow}>↗</span>
                 </button>
               ))}
             </div>
-            {!demoPassword && <p className={styles.demoUnavailable}>Demo access is being configured. Please use your own account for now.</p>}
+            
             <p className={styles.demoNote}>Demo accounts are shared. Activity may be visible to other visitors.</p>
           </section>
         </div>

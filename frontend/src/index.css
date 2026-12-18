@@ -7,14 +7,14 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --primary: #635bdb;
-  --primary-dark: #4d46bd;
-  --primary-soft: #eeedff;
+  --primary: #559bd2;
+  --primary-dark: #397cae;
+  --primary-soft: #e8f4fd;
   --ink: #172033;
   --muted: #738096;
-  --line: #e8ebf2;
+  --line: #e1ebf5;
   --surface: #ffffff;
-  --canvas: #f5f7fb;
+  --canvas: #f3f8fd;
   --success: #159a72;
   --warning: #d58a28;
   --danger: #d95767;
@@ -29,9 +29,9 @@ button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid rgba(99, 91, 219, .24); outline-offset: 2px;
+  outline: 3px solid rgba(91, 158, 212, .28); outline-offset: 2px;
 }
-::selection { background: #dedcff; color: #302b79; }
+::selection { background: #d8edfc; color: #234e70; }
 
 .app-shell { min-height: 100vh; }
 .app-main { width: min(1440px, 100%); margin: 0 auto; padding: 34px clamp(18px, 4vw, 56px) 64px; }

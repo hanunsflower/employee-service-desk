@@ -1,15 +1,15 @@
 .header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.88); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); }
 .inner { width: min(1440px, 100%); min-height: 76px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 56px); display: flex; align-items: center; gap: 38px; }
 .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); font: 800 1.2rem/1 'Manrope', sans-serif; letter-spacing: -.05em; white-space: nowrap; }
-.brandMark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; color: #fff; background: linear-gradient(145deg,#827af4,#5149c5); box-shadow: 0 7px 16px rgba(99,91,219,.24); }
+.brandMark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; color: #fff; background: linear-gradient(145deg,#a8d8f6,#5c9fd2); box-shadow: 0 7px 16px rgba(91,158,212,.24); }
 .brandAccent { color: var(--primary); }
 .brand small { display: block; margin-top: 5px; color: #9aa3b3; font: 700 .55rem/1 'DM Sans',sans-serif; letter-spacing: .16em; }
 .links { display: flex; align-items: center; gap: 7px; flex: 1; }
 .link,.active { display: inline-flex; align-items: center; gap: 9px; padding: 10px 13px; border-radius: 10px; color: #758096; font-size: .88rem; font-weight: 650; transition: .18s ease; }
-.link:hover { background: #f6f6fc; color: var(--ink); }
+.link:hover { background: #f1f8fd; color: var(--ink); }
 .active { background: var(--primary-soft); color: var(--primary-dark); }
 .userSection { display: flex; align-items: center; gap: 10px; padding-left: 20px; border-left: 1px solid var(--line); }
-.avatar { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: #5149c5; background: #eeedff; font-weight: 800; }
+.avatar { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: #397cae; background: #e8f4fd; font-weight: 800; }
 .userMeta span { display: block; color: var(--ink); font-size: .78rem; font-weight: 700; white-space: nowrap; }
 .userMeta small { display: block; color: #98a1b1; font-size: .68rem; text-transform: capitalize; }
 .logoutBtn { display: grid; place-items: center; width: 36px; height: 36px; margin-left: 5px; border: 1px solid var(--line); border-radius: 10px; color: #7b8496; background: #fff; transition: .2s; }

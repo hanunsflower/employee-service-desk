@@ -1,29 +1,48 @@
 # RelayDesk public demo setup
 
-The public Employee, Support agent, and Administrator previews use a separate PostgreSQL database. Keep the existing production `DATABASE_URL` unchanged.
+RelayDesk's public Employee, Support Agent, and Administrator previews run against a dedicated PostgreSQL database. They do not use the live workspace database.
 
 ## 1. Configure the demo database
 
-In the cPanel Node.js application's environment variables, add:
+In the backend application's environment variables, keep the existing production `DATABASE_URL` unchanged and add:
 
-- `DEMO_DATABASE_URL`: a PostgreSQL connection string for the isolated demo database only.
-- `DEMO_SEED_ENABLED`: set to `true` only while running the seed command.
+- `DEMO_DATABASE_URL`: connection string for the separate demo PostgreSQL database.
+- `DATABASE_SSL`: keep the value required by your PostgreSQL host (often `true` for hosted PostgreSQL).
 
-Use the demo database and demo database user already created for RelayDesk. Do not point `DEMO_DATABASE_URL` at the production database.
+The backend refuses to start if `DEMO_DATABASE_URL` identifies the same host, port, and database name as `DATABASE_URL`. A different database user on the production database is not sufficient isolation.
 
-## 2. Initialize sample data
+## 2. Create the demo schema
 
-From the backend application directory, run:
+From the `backend` directory, with the demo connection string available in the shell environment, run:
 
 ```bash
 npm run migrate:demo
-npm run seed:demo
 ```
 
-The migration and seed scripts require `DEMO_DATABASE_URL` and refuse to fall back to `DATABASE_URL`. The seed creates the three approved demo roles, sample requests, and one pending employee for the administrator approval screen. It resets request/comment/audit sample data only in the isolated demo database.
+This applies the schema migrations to `DEMO_DATABASE_URL` only. The script refuses to fall back to `DATABASE_URL`.
 
-## 3. Finish configuration
+## 3. Seed the demo workspaces
 
-Remove `DEMO_SEED_ENABLED` from the environment after seeding. Keep `DEMO_DATABASE_URL` configured so demo tokens can access the isolated database. Restart the Node.js application.
+Temporarily enable the seed guard and run:
 
-The normal `DATABASE_URL` remains connected to production. Demo JWTs are marked as demo sessions and all authenticated request/admin data operations route to the demo pool.
+```bash
+DEMO_SEED_ENABLED=true npm run seed:demo
+```
+
+On shells where inline environment assignment is unsupported, set `DEMO_SEED_ENABLED=true` in the environment before running the command, then remove it afterward.
+
+The seed creates the three approved demo roles, a pending employee for the admin approval workflow, sample requests, categories, departments, and SLA policies. It truncates demo request comments, audit logs, and requests before reseeding, so rerunning it resets demo activity. It never reads or writes the production database.
+
+After seeding, remove `DEMO_SEED_ENABLED` from the application environment. Keep `DEMO_DATABASE_URL` configured so the API can serve demo sessions.
+
+## 4. How demo access works
+
+The login page calls `POST /api/auth/demo` with one of `employee`, `agent`, or `admin`. The API signs a short-lived demo token. Auth middleware detects the signed `demo` claim and attaches the demo database pool to that request. All role views and request operations then use that database.
+
+Normal sign-in and registration continue using `DATABASE_URL`. Demo actions are shared among visitors, but isolated from production records.
+
+## Important
+
+- Never set `DEMO_DATABASE_URL` to the production database.
+- Do not run the demo seed script against production.
+- Do not commit database connection strings or passwords.

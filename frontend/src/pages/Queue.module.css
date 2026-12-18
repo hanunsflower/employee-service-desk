@@ -16,7 +16,7 @@
 .emptyIcon { width: 46px; height: 46px; display: grid; place-items: center; margin: 0 auto; border-radius: 14px; color: var(--primary); background: var(--primary-soft); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(310px,1fr)); gap: 15px; }
 .card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 6px 22px rgba(25,35,65,.035); transition: .2s; }
-.card:hover { border-color: #d4d1fa; box-shadow: 0 14px 32px rgba(45,42,100,.08); transform: translateY(-2px); }
+.card:hover { border-color: #d9edfb; box-shadow: 0 14px 32px rgba(45,42,100,.08); transform: translateY(-2px); }
 .breached { border-left: 3px solid #d95767; }
 .cardOpen { position: absolute; top: 17px; right: 17px; display: grid; place-items: center; width: 29px; height: 29px; border: 1px solid var(--line); border-radius: 9px; color: #8791a3; background: #fff; }
 .ticketId { color: #929bad; font: 700 .68rem 'DM Sans',sans-serif; letter-spacing: .06em; }

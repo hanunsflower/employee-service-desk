@@ -9,7 +9,7 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 .metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 15px; }
 .metricCard { position: relative; display: flex; flex-direction: column; min-height: 164px; padding: 21px; border: 1px solid var(--line); border-radius: 17px; background: #fff; box-shadow: var(--shadow); }
-.metricIcon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 15px; border-radius: 12px; color: #655de0; background: #efeeff; }
+.metricIcon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 15px; border-radius: 12px; color: #579bd2; background: #e8f4fd; }
 .metricIcon[data-tone="blue"] { color: #3182b8; background: #eaf5fc; }
 .metricIcon[data-tone="green"] { color: #159a72; background: #e8f7f1; }
 .metricIcon[data-tone="red"] { color: #d95767; background: #fff0f1; }
@@ -31,12 +31,12 @@
 .track span { display: block; height: 100%; border-radius: inherit; transition: width .5s ease; }
 .workloadList { display: flex; flex-direction: column; gap: 17px; }
 .agentRow { display: flex; align-items: center; gap: 11px; }
-.agentAvatar { flex: 0 0 37px; width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; color: #5952c6; background: #efeeff; font-size: .72rem; font-weight: 800; }
+.agentAvatar { flex: 0 0 37px; width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; color: #4b8fca; background: #e8f4fd; font-size: .72rem; font-weight: 800; }
 .agentInfo { flex: 1; min-width: 0; }
 .agentInfo strong { display: block; overflow: hidden; color: #354057; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
 .agentInfo small { display: block; margin: 1px 0 7px; color: #9aa3b2; font-size: .68rem; }
 .agentInfo .track { height: 5px; }
-.agentInfo .track span { background: linear-gradient(90deg,#8c84f3,#5d56d5); }
+.agentInfo .track span { background: linear-gradient(90deg,#8fc5ee,#579bd2); }
 .agentRow > b { min-width: 22px; color: #47536b; font-size: .8rem; text-align: right; }
 .empty,.loading { padding: 28px; border-radius: 13px; background: #f8f9fc; color: var(--muted); font-size: .85rem; text-align: center; }
 .error { display: flex; align-items: center; gap: 8px; padding: 12px 15px; border: 1px solid #f5d4d7; border-radius: 12px; color: #b54c59; background: #fff6f6; font-size: .85rem; }

@@ -5,6 +5,7 @@ import {
   changeRequestStatus,
   getRequestById,
   getRequestComments,
+  getRequestActivity,
   addComment,
   reassignRequest,        // <-- NEW
   listAllRequests,        // <-- NEW
@@ -212,6 +213,20 @@ export async function dashboard(req, res) {
     const stats = await getDashboardStats();
     res.json(stats);
   } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Server error' });
+  }
+}
+
+export async function listActivity(req, res) {
+  const { id } = req.params;
+  if (!Number.isInteger(Number(id))) return res.status(400).json({ error: 'id must be a number' });
+
+  try {
+    const activity = await getRequestActivity(Number(id), req.user);
+    res.json(activity);
+  } catch (err) {
+    if (err.status) return res.status(err.status).json({ error: err.message });
     console.error(err);
     res.status(500).json({ error: 'Server error' });
   }

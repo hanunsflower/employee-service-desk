@@ -74,7 +74,7 @@ export default function Login() {
 
           <section className={styles.demoSection}>
             <div className={styles.demoHeading}><span>EXPLORE THE DEMO</span><span>3 ROLE VIEWS</span></div>
-            <p className={styles.demoIntro}>Choose a workspace to try. Demo access is available to visitors.</p>
+            <p className={styles.demoIntro}>Choose a role to explore a working demo powered by isolated sample data.</p>
             <div className={styles.demoCards}>
               {demoRoles.map(({role,label,icon:Icon,description}) => (
                 <button className={styles.demoCard} key={role} type="button" disabled={loading} onClick={() => handleDemo(role)}>
@@ -85,7 +85,7 @@ export default function Login() {
               ))}
             </div>
             
-            <p className={styles.demoNote}>Demo accounts are shared. Activity may be visible to other visitors.</p>
+            <p className={styles.demoNote}>Demo activity is shared with other visitors. Your demo workspace is separate from live company data.</p>
           </section>
         </div>
       </div>

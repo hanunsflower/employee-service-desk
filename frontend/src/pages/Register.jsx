@@ -39,10 +39,9 @@ export default function Register() {
 
           {success ? (
             <>
-              <h2>Check your email</h2>
+              <h2>Your account is awaiting approval</h2>
               <p className={styles.subtitle}>
-                Your account is pending approval by an administrator. You will
-                be able to log in once approved.
+                Your account is pending approval by an administrator. You can sign in as soon as an administrator approves your account.
               </p>
               <Link to="/login">
                 <button

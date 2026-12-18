@@ -53,7 +53,7 @@ export async function createRequest(req, res) {
 export async function listMyRequests(req, res) {
   try {
     const result = await pool.query(
-      `SELECT r.id, r.title, r.priority, r.status, r.due_at, r.created_at,
+      `SELECT r.id, r.title, r.description, r.priority, r.status, r.due_at, r.created_at,
               c.name AS category, d.name AS department, u.full_name AS assignee,
               (r.due_at < now() AND r.status NOT IN ('resolved','closed','cancelled')) AS breached
        FROM requests r

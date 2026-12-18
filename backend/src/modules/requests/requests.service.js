@@ -214,7 +214,7 @@ export async function getRequestComments(requestId, user, db) {
 }
 
 export async function addComment(requestId, user, body, db) {
-  await getRequestById(requestId, user);
+  await getRequestById(requestId, user, db);
 
   if (typeof body !== 'string' || body.trim().length === 0) {
     throw httpError(400, 'Comment body cannot be empty');

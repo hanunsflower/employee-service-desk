@@ -1,17 +1,15 @@
 import pg from 'pg';
 import bcrypt from 'bcryptjs';
+import { randomBytes } from 'node:crypto';
 
 const connectionString = process.env.DEMO_DATABASE_URL;
-const password = process.env.DEMO_SEED_PASSWORD;
+const password = randomBytes(32).toString('hex');
 
 if (!connectionString) {
   throw new Error('DEMO_DATABASE_URL is required. Demo seeding never falls back to DATABASE_URL.');
 }
 if (process.env.DEMO_SEED_ENABLED !== 'true') {
   throw new Error('Set DEMO_SEED_ENABLED=true temporarily before running the isolated demo seed.');
-}
-if (!password || password.length < 16) {
-  throw new Error('DEMO_SEED_PASSWORD must contain at least 16 characters.');
 }
 
 const pool = new pg.Pool({

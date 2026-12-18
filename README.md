@@ -7,7 +7,7 @@ RelayDesk is an internal workplace support portal for managing IT, HR and Facili
 ### Employee workspace
 - Register and wait for administrator approval.
 - Submit categorized support requests with priority and a clear description.
-- Track request status, assignee and SLA deadline.
+- Track request status, assignee and a live SLA countdown.
 - Search and filter personal requests.
 - Comment on a request, confirm a resolution, or reopen an issue.
 
@@ -22,6 +22,7 @@ RelayDesk is an internal workplace support portal for managing IT, HR and Facili
 - Review pending employee registrations.
 - View all requests across departments.
 - Monitor request lifecycle counts, breached SLAs and agent workload.
+- Export filtered request results to CSV for reporting.
 - Reassign requests within the correct department.
 
 ## Engineering highlights

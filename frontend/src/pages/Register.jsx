@@ -34,7 +34,7 @@ export default function Register() {
       <div className={styles.formSide}>
         <div className={styles.card}>
           <div className={styles.logo}>
-            <Command size={28} color="#6366f1" /> Service Desk
+            <Command size={28} color="#6366f1" /> RelayDesk
           </div>
 
           {success ? (

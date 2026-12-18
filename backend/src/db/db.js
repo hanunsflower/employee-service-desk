@@ -1,19 +1,16 @@
 import pg from 'pg';
 
-// We use the URL-encoded password to prevent the '#' and '?' from breaking the connection string
-const encodedPassword = "%5E%5B%3DeJ5%3F%23_-O%7B%28%2B%23s";
-const dbUser = "reyhanah_sdapp";
-const dbName = "reyhanah_servicedesk";
-
-// Build the connection string directly
-const localConnectionString = `postgres://${dbUser}:${encodedPassword}@localhost:5432/${dbName}`;
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error('DATABASE_URL is required. Configure it in the environment before starting the API.');
+}
 
 const pool = new pg.Pool({
-  // Use the cPanel environment variable if it's actually valid, otherwise use our hardcoded string
-  connectionString: process.env.DATABASE_URL && process.env.DATABASE_URL.includes('@') 
-    ? process.env.DATABASE_URL 
-    : localConnectionString,
+  connectionString,
   ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
+  max: Number(process.env.DB_POOL_MAX || 10),
+  idleTimeoutMillis: 30_000,
+  connectionTimeoutMillis: 5_000,
 });
 
 pool.on('error', (err) => {

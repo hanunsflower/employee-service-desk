@@ -149,3 +149,13 @@
 @media (max-width: 800px) {
   .grid { grid-template-columns: 1fr; }
 }
+.titleRow { display: flex; flex-direction: column; gap: 7px; }
+.ticketRef { color: #8b91a6; font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
+.timeline { display: flex; flex-direction: column; margin-top: 5px; }
+.timelineItem { position: relative; display: flex; gap: 13px; padding: 0 0 18px; }
+.timelineItem:not(:last-child):before { position: absolute; top: 13px; bottom: -1px; left: 5px; width: 1px; background: #e8eaf2; content: ""; }
+.timelineDot { position: relative; z-index: 1; flex: 0 0 11px; width: 11px; height: 11px; margin-top: 4px; border: 2px solid #d9d6ff; border-radius: 50%; background: #6b63d9; }
+.timelineContent { min-width: 0; }
+.timelineContent strong { display: block; color: #39445b; font-size: .82rem; text-transform: capitalize; }
+.timelineContent p { margin-top: 2px; color: #7c879b; font-size: .75rem; }
+.timelineContent time { display: block; margin-top: 3px; color: #a1a9b7; font-size: .68rem; }

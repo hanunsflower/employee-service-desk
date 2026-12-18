@@ -160,7 +160,7 @@ export async function getRequestById(requestId, user) {
   const client = await pool.connect();
   try {
     const result = await client.query(
-      `SELECT r.id, r.title, r.description, r.priority, r.status, r.due_at, r.created_at, 
+      `SELECT r.id, r.title, r.description, r.priority, r.status, r.due_at, r.created_at, r.department_id, 
               c.name AS category, d.name AS department, 
               req.full_name AS requester_name, req.id AS requester_id,
               ag.full_name AS assignee_name, ag.id AS assignee_id,
@@ -177,7 +177,13 @@ export async function getRequestById(requestId, user) {
     const row = result.rows[0];
     if (!row) throw httpError(404, 'Request not found');
 
-    if (user.role === 'employee' && Number(row.requester_id) !== Number(user.id)) {
+    // Employees may only access their own requests. Agents are restricted to
+    // requests belonging to their department, even when an ID is guessed.
+    // Admins retain cross-department visibility for operational oversight.
+    if (
+      (user.role === 'employee' && Number(row.requester_id) !== Number(user.id)) ||
+      (user.role === 'agent' && Number(row.department_id) !== Number(user.departmentId))
+    ) {
       throw httpError(404, 'Request not found');
     }
 

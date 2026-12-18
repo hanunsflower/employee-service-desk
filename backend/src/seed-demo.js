@@ -97,8 +97,8 @@ async function seed() {
       const result = await client.query(
         `INSERT INTO requests
           (requester_id, category_id, department_id, priority, title, description, status, assigned_to, due_at, resolved_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, now() + interval '24 hours',
-                 CASE WHEN $7 = 'resolved' THEN now() ELSE NULL END)
+         VALUES ($1, $2, $3, $4, $5, $6, $7::varchar, $8, now() + interval '24 hours',
+                 CASE WHEN $7::varchar = 'resolved' THEN now() ELSE NULL END)
          RETURNING id`,
         [users.employee, categories[category], department, priority, title, description, status, assignee]
       );

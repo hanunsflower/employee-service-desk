@@ -232,6 +232,12 @@ export async function addComment(requestId, user, body) {
       [Number(requestId), Number(user.id), body.trim()]
     );
 
+    await client.query(
+      `INSERT INTO audit_logs (actor_id, action, entity, entity_id, details)
+       VALUES ($1, 'request_comment_added', 'request', $2, $3::jsonb)`,
+      [Number(user.id), Number(requestId), JSON.stringify({ commentId: result.rows[0].id })]
+    );
+
     await client.query('COMMIT');
     return result.rows[0];
   } catch (err) {
@@ -364,6 +370,26 @@ export async function getDashboardStats() {
       breachedCount: breached.rows[0].count,
       agentWorkload: workload.rows,
     };
+  } finally {
+    client.release();
+  }
+}
+
+export async function getRequestActivity(requestId, user) {
+  await getRequestById(requestId, user);
+
+  const client = await pool.connect();
+  try {
+    const result = await client.query(
+      `SELECT a.id, a.action, a.details, a.created_at,
+              u.full_name AS actor_name, u.role AS actor_role
+       FROM audit_logs a
+       LEFT JOIN users u ON u.id = a.actor_id
+       WHERE a.entity = 'request' AND a.entity_id = $1
+       ORDER BY a.created_at ASC, a.id ASC`,
+      [Number(requestId)]
+    );
+    return result.rows;
   } finally {
     client.release();
   }

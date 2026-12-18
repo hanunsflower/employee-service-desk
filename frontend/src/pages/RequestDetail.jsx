@@ -64,7 +64,7 @@ export default function RequestDetail() {
   };
 
   if (loading) return <div className={styles.loading}><span className={styles.loader}/><p>Loading request details…</p></div>;
-  if (!request) return <div className={styles.errorState}><ShieldAlert size={26}/><h2>Request unavailable</h2><p>{error || "This request may have been removed or you may not have permission to view it."}< /p><Link to="/home" className={styles.backLink}><ArrowLeft size={15}/> Return to workspace</Link></div>;
+  if (!request) return <div className={styles.errorState}><ShieldAlert size={26}/><h2>Request unavailable</h2><p>{error || "This request may have been removed or you may not have permission to view it."}</p><Link to="/home" className={styles.backLink}><ArrowLeft size={15}/> Return to workspace</Link></div>;
 
   const isEmployee = currentUser?.role === "employee";
   const isAgent = currentUser?.role === "agent";

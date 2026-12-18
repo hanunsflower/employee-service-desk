@@ -5,6 +5,7 @@ import { api, createUser, createRequest, pool } from './helpers.js';
 describe('Request Detail and Comments', () => {
   let employee;
   let agent;
+  let otherDepartmentAgent;
   let otherEmployee;
   let requestId;
 
@@ -12,6 +13,7 @@ describe('Request Detail and Comments', () => {
     employee = await createUser({ role: 'employee', label: 'demp' });
     otherEmployee = await createUser({ role: 'employee', label: 'dother' });
     agent = await createUser({ role: 'agent', department: 'IT', label: 'dagent' });
+    otherDepartmentAgent = await createUser({ role: 'agent', department: 'HR', label: 'dhragent' });
 
     const created = await createRequest(employee.token);
     requestId = created.data.id;
@@ -31,6 +33,18 @@ describe('Request Detail and Comments', () => {
   it('hides the detail from other employees (404)', async () => {
     const res = await api('GET', `/api/requests/${requestId}`, { token: otherEmployee.token });
     assert.equal(res.status, 404);
+  });
+
+  it('hides the detail and comments from agents in other departments (404)', async () => {
+    const detail = await api('GET', `/api/requests/${requestId}`, { token: otherDepartmentAgent.token });
+    const comments = await api('GET', `/api/requests/${requestId}/comments`, { token: otherDepartmentAgent.token });
+    const post = await api('POST', `/api/requests/${requestId}/comments`, {
+      token: otherDepartmentAgent.token,
+      body: { body: 'This should not be allowed.' },
+    });
+    assert.equal(detail.status, 404);
+    assert.equal(comments.status, 404);
+    assert.equal(post.status, 404);
   });
 
   it('lets people add and view comments', async () => {

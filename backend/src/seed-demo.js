@@ -75,6 +75,16 @@ async function seed() {
       users[role] = result.rows[0].id;
     }
 
+    // A pending account gives the demo administrator an approval workflow to explore.
+    await client.query(
+      `INSERT INTO users (email, password_hash, full_name, role, status)
+       VALUES ('review@demo.local', $1, 'Pending Demo Employee', 'employee', 'pending')
+       ON CONFLICT (email) DO UPDATE
+       SET password_hash = EXCLUDED.password_hash, full_name = EXCLUDED.full_name,
+           role = 'employee', status = 'pending', department_id = NULL`,
+      [hash]
+    );
+
     const samples = [
       ['Laptop cannot connect to office Wi-Fi', 'The laptop connects to the network but loses access after a few minutes.', 'high', 'open', 'Account access', null],
       ['Request access to shared project folder', 'Please grant access to the quarterly planning folder.', 'medium', 'assigned', 'Account access', users.agent],

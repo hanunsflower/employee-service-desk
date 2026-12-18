@@ -1,3 +1,5 @@
+
+
 import pool from '../../db/db.js';
 
 function httpError(status, message) {
@@ -8,8 +10,8 @@ function httpError(status, message) {
 
 // --- PIECE 1: CREATE, CLAIM, STATUS MOVES ---
 
-export async function createRequestForUser(userId, { categoryId, priority, title, description }) {
-  const client = await pool.connect();
+export async function createRequestForUser(userId, { categoryId, priority, title, description }, db = pool) {
+  const client = await db.connect();
   try {
     await client.query('BEGIN');
 
@@ -51,8 +53,8 @@ export async function createRequestForUser(userId, { categoryId, priority, title
   }
 }
 
-export async function claimRequestForAgent(requestId, agent) {
-  const client = await pool.connect();
+export async function claimRequestForAgent(requestId, agent, db = pool) {
+  const client = await db.connect();
   try {
     await client.query('BEGIN');
 
@@ -101,8 +103,8 @@ const MOVES = [
   { role: 'employee', from: 'resolved',    to: 'in_progress' },
 ];
 
-export async function changeRequestStatus(requestId, user, newStatus) {
-  const client = await pool.connect();
+export async function changeRequestStatus(requestId, user, newStatus, db = pool) {
+  const client = await db.connect();
   try {
     await client.query('BEGIN');
 
@@ -156,8 +158,8 @@ export async function changeRequestStatus(requestId, user, newStatus) {
 
 // --- PIECE 2: REQUEST DETAIL & COMMENTS ---
 
-export async function getRequestById(requestId, user) {
-  const client = await pool.connect();
+export async function getRequestById(requestId, user, db = pool) {
+  const client = await db.connect();
   try {
     const result = await client.query(
       `SELECT r.id, r.title, r.description, r.priority, r.status, r.due_at, r.created_at, r.department_id, 
@@ -193,10 +195,10 @@ export async function getRequestById(requestId, user) {
   }
 }
 
-export async function getRequestComments(requestId, user) {
-  await getRequestById(requestId, user);
+export async function getRequestComments(requestId, user, db = pool) {
+  await getRequestById(requestId, user, db);
 
-  const client = await pool.connect();
+  const client = await db.connect();
   try {
     // FIXED: Changed 'comments' to 'request_comments' to match your migration
     const result = await client.query(
@@ -213,14 +215,14 @@ export async function getRequestComments(requestId, user) {
   }
 }
 
-export async function addComment(requestId, user, body) {
-  await getRequestById(requestId, user);
+export async function addComment(requestId, user, body, db = pool) {
+  await getRequestById(requestId, user, db);
 
   if (typeof body !== 'string' || body.trim().length === 0) {
     throw httpError(400, 'Comment body cannot be empty');
   }
 
-  const client = await pool.connect();
+  const client = await db.connect();
   try {
     await client.query('BEGIN');
     
@@ -250,8 +252,8 @@ export async function addComment(requestId, user, body) {
 
 // --- PIECE 3: ADMIN & AGENT LISTS, REASSIGN, DASHBOARD ---
 
-export async function reassignRequest(requestId, adminUser, newAgentId) {
-  const client = await pool.connect();
+export async function reassignRequest(requestId, adminUser, newAgentId, db = pool) {
+  const client = await db.connect();
   try {
     await client.query('BEGIN');
 
@@ -303,8 +305,8 @@ export async function reassignRequest(requestId, adminUser, newAgentId) {
   }
 }
 
-export async function listAllRequests() {
-  const client = await pool.connect();
+export async function listAllRequests(db = pool) {
+  const client = await db.connect();
   try {
     const result = await client.query(
       `SELECT r.id, r.title, r.priority, r.status, r.due_at, r.created_at,
@@ -325,8 +327,8 @@ export async function listAllRequests() {
   }
 }
 
-export async function getAgentAssigned(agentId) {
-  const client = await pool.connect();
+export async function getAgentAssigned(agentId, db = pool) {
+  const client = await db.connect();
   try {
     const result = await client.query(
       `SELECT r.id, r.title, r.priority, r.status, r.due_at, r.created_at,
@@ -345,8 +347,8 @@ export async function getAgentAssigned(agentId) {
   }
 }
 
-export async function getDashboardStats() {
-  const client = await pool.connect();
+export async function getDashboardStats(db = pool) {
+  const client = await db.connect();
   try {
     const counts = await client.query(
       `SELECT status, COUNT(*)::int AS count FROM requests GROUP BY status`
@@ -375,10 +377,10 @@ export async function getDashboardStats() {
   }
 }
 
-export async function getRequestActivity(requestId, user) {
-  await getRequestById(requestId, user);
+export async function getRequestActivity(requestId, user, db = pool) {
+  await getRequestById(requestId, user, db);
 
-  const client = await pool.connect();
+  const client = await db.connect();
   try {
     const result = await client.query(
       `SELECT a.id, a.action, a.details, a.created_at,

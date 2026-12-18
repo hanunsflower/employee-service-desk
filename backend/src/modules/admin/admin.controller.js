@@ -1,12 +1,10 @@
-import pool from '../../db/db.js';
-
 export async function listUsers(req, res) {
   const status = req.query.status || 'pending';
   if (!['pending', 'approved', 'rejected'].includes(status)) {
     return res.status(400).json({ error: 'status must be pending, approved or rejected' });
   }
   try {
-    const result = await pool.query(
+    const result = await req.db.query(
       `SELECT u.id, u.email, u.full_name, u.role, u.status, d.name AS department
        FROM users u
        LEFT JOIN departments d ON d.id = u.department_id
@@ -32,7 +30,7 @@ export async function updateUserStatus(req, res) {
     return res.status(400).json({ error: 'status must be approved or rejected' });
   }
 
-  const client = await pool.connect();
+  const client = await req.db.connect();
   try {
     await client.query('BEGIN');
     const result = await client.query(

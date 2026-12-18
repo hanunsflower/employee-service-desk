@@ -16,7 +16,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const demoPassword = import.meta.env.VITE_DEMO_PASSWORD || "";
+
 
   async function handleLogin(loginEmail, loginPassword) {
     setError("");
@@ -29,12 +29,27 @@ export default function Login() {
         return;
       }
       localStorage.setItem("token", data.token);
+      localStorage.removeItem("isDemoSession");
       navigate("/home");
     } catch {
       setError("Unable to reach RelayDesk. Please try again.");
     } finally {
       setLoading(false);
     }
+  }
+
+  async function handleDemo(role) {
+    setError("");
+    setLoading(true);
+    try {
+      const { ok, data } = await api("POST", "/api/auth/demo", { role });
+      if (!ok) { setError(data?.error || "Demo workspace is unavailable."); return; }
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("isDemoSession", "true");
+      navigate("/home");
+    } catch {
+      setError("Unable to open the demo workspace. Please try again.");
+    } finally { setLoading(false); }
   }
 
   async function handleSubmit(e) {
@@ -61,15 +76,15 @@ export default function Login() {
             <div className={styles.demoHeading}><span>EXPLORE THE DEMO</span><span>3 ROLE VIEWS</span></div>
             <p className={styles.demoIntro}>Choose a workspace to try. Demo access is available to visitors.</p>
             <div className={styles.demoCards}>
-              {demoRoles.map(({role,label,email:demoEmail,icon:Icon,description}) => (
-                <button className={styles.demoCard} key={role} type="button" disabled={loading || !demoPassword} onClick={() => handleLogin(demoEmail,demoPassword)}>
+              {demoRoles.map(({role,label,icon:Icon,description}) => (
+                <button className={styles.demoCard} key={role} type="button" disabled={loading} onClick={() => handleDemo(role)}>
                   <span className={styles.demoIcon}><Icon size={18}/></span>
                   <span className={styles.demoCopy}><b>{label}</b><small>{description}</small></span>
                   <span className={styles.demoArrow}>↗</span>
                 </button>
               ))}
             </div>
-            {!demoPassword && <p className={styles.demoUnavailable}>Demo access is being configured. Please use your own account for now.</p>}
+            
             <p className={styles.demoNote}>Demo accounts are shared. Activity may be visible to other visitors.</p>
           </section>
         </div>

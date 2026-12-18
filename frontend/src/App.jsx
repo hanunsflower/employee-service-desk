@@ -18,9 +18,9 @@ import RequestDetail from "./pages/RequestDetail";
 
 function AppLayout() {
   return (
-    <div>
+    <div className="app-shell">
       <NavBar />
-      <main style={{ padding: "2rem", maxWidth: "1200px", margin: "0 auto" }}>
+      <main className="app-main">
         <Outlet />
       </main>
     </div>

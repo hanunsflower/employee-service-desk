@@ -29,6 +29,7 @@ export default function Login() {
         return;
       }
       localStorage.setItem("token", data.token);
+      localStorage.removeItem("isDemoSession");
       navigate("/home");
     } catch {
       setError("Unable to reach RelayDesk. Please try again.");

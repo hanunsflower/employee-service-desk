@@ -1,8 +1,14 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { api } from "../api.js";
-import { Command } from "lucide-react"; // Using an icon for the logo
+import { Command, Users, Headset, ShieldCheck } from "lucide-react";
 import styles from "./Login.module.css";
+
+const demoRoles = [
+  { role: "employee", label: "Employee", email: "employee@demo.local", icon: Users, description: "Submit and track support requests." },
+  { role: "agent", label: "Support agent", email: "agent@demo.local", icon: Headset, description: "Explore the department support queue." },
+  { role: "admin", label: "Administrator", email: "admin@demo.local", icon: ShieldCheck, description: "Explore workspace administration." },
+];
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -10,25 +16,25 @@ export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const demoPassword = import.meta.env.VITE_DEMO_PASSWORD || "";
 
   async function handleLogin(loginEmail, loginPassword) {
     setError("");
     setLoading(true);
-
-    const { ok, data } = await api("POST", "/api/auth/login", {
-      email: loginEmail,
-      password: loginPassword,
-    });
-
-    if (!ok) {
-      setError(data?.error || "Something went wrong");
+    try {
+      const { ok, data } = await api("POST", "/api/auth/login", { email: loginEmail, password: loginPassword });
+      if (!ok) {
+        setError(data?.error || "Something went wrong");
+        setLoading(false);
+        return;
+      }
+      localStorage.setItem("token", data.token);
+      navigate("/home");
+    } catch {
+      setError("Unable to reach RelayDesk. Please try again.");
+    } finally {
       setLoading(false);
-      return;
     }
-
-    localStorage.setItem("token", data.token);
-    navigate("/home");
-    setLoading(false);
   }
 
   async function handleSubmit(e) {
@@ -36,80 +42,46 @@ export default function Login() {
     await handleLogin(email, password);
   }
 
-  async function handleDemo(type) {
-    if (!import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_AUTH !== "true") return;
-    await handleLogin(`${type}@demo.local`, import.meta.env.VITE_DEMO_PASSWORD || "");
-  }
-
   return (
     <div className={styles.container}>
-      {/* Left Side - Form */}
       <div className={styles.formSide}>
         <div className={styles.card}>
-          <div className={styles.logo}>
-            <Command size={28} color="#6366f1" /> RelayDesk
-          </div>
-
+          <Link to="/" className={styles.logo}><Command size={27} color="#d17b51" /> RelayDesk</Link>
           <h2>Welcome back</h2>
-          <p className={styles.subtitle}>Sign in to your account.</p>
-
+          <p className={styles.subtitle}>Sign in to your service desk workspace.</p>
           {error && <div className={styles.error}>{error}</div>}
-
           <form className={styles.form} onSubmit={handleSubmit}>
-            <div className={styles.formGroup}>
-              <label>Email</label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                placeholder="name@company.com"
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Password</label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                placeholder="••••••••"
-              />
-            </div>
-
-            <button type="submit" disabled={loading}>
-              {loading ? "Signing in..." : "Sign in"}
-            </button>
+            <div className={styles.formGroup}><label>Email</label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="name@company.com"/></div>
+            <div className={styles.formGroup}><label>Password</label><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required placeholder="Your password"/></div>
+            <button type="submit" disabled={loading}>{loading ? "Signing in..." : "Sign in"}</button>
           </form>
+          <p className={styles.footer}>Don't have an account? <Link to="/register">Create an account</Link></p>
 
-          <p className={styles.footer}>
-            Don't have an account? <Link to="/register">Sign up</Link>
-          </p>
-
-          {import.meta.env.DEV && import.meta.env.VITE_ENABLE_DEMO_AUTH === "true" && (
-            <div className={styles.demoSection}>
-              <p className={styles.demoText}>Local development demo</p>
-              <div className={styles.demoBtns}>
-                <button type="button" onClick={() => handleDemo("employee")} disabled={loading}>Employee</button>
-                <button type="button" onClick={() => handleDemo("agent")} disabled={loading}>Agent</button>
-                <button type="button" onClick={() => handleDemo("admin")} disabled={loading}>Admin</button>
-              </div>
+          <section className={styles.demoSection}>
+            <div className={styles.demoHeading}><span>EXPLORE THE DEMO</span><span>3 ROLE VIEWS</span></div>
+            <p className={styles.demoIntro}>Choose a workspace to try. Demo access is available to visitors.</p>
+            <div className={styles.demoCards}>
+              {demoRoles.map(({role,label,email:demoEmail,icon:Icon,description}) => (
+                <button className={styles.demoCard} key={role} type="button" disabled={loading || !demoPassword} onClick={() => handleLogin(demoEmail,demoPassword)}>
+                  <span className={styles.demoIcon}><Icon size={18}/></span>
+                  <span className={styles.demoCopy}><b>{label}</b><small>{description}</small></span>
+                  <span className={styles.demoArrow}>↗</span>
+                </button>
+              ))}
             </div>
-          )}
+            {!demoPassword && <p className={styles.demoUnavailable}>Demo access is being configured. Please use your own account for now.</p>}
+            <p className={styles.demoNote}>Demo accounts are shared. Activity may be visible to other visitors.</p>
+          </section>
         </div>
       </div>
-
-      {/* Right Side - Graphic */}
-      <div className={styles.brandSide}>
-        <div className={styles.glassCard}>
-          <h1>Resolve tickets 10x faster.</h1>
-          <p>
-            The modern service desk for IT, HR, and Facilities. Built with
-            strict SLAs and real-time tracking.
-          </p>
+      <aside className={styles.brandSide}>
+        <div className={styles.brandContent}>
+          <span className={styles.brandEyebrow}>SUPPORT, IN SYNC.</span>
+          <h1>Every request<br/>has a <em>next step.</em></h1>
+          <p>One dependable place for teams to ask for help, take ownership and move work forward.</p>
+          <div className={styles.brandRule}><span/> IT · PEOPLE · OPERATIONS</div>
         </div>
-      </div>
+      </aside>
     </div>
   );
 }

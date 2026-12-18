@@ -1,193 +1,87 @@
 import { Link } from "react-router-dom";
 import {
-  ClipboardCheck,
-  MessageSquare,
-  CheckCircle,
-  Clock,
-  ShieldCheck,
-  History,
-  LayoutDashboard,
-  Users,
-  Briefcase,
+  ArrowUpRight, CheckCircle2, Clock3, ShieldCheck, Layers3,
+  MessageSquareText, Users2, Activity, Zap, Building2
 } from "lucide-react";
 import styles from "./Landing.module.css";
 
-const steps = [
-  {
-    icon: ClipboardCheck,
-    title: "Submit a request",
-    text: "Employees log in and submit a request for IT, HR, or Facilities.",
-  },
-  {
-    icon: MessageSquare,
-    title: "Agent review",
-    text: "Your request is routed to the correct department queue for an agent to claim.",
-  },
-  {
-    icon: CheckCircle,
-    title: "Resolve and close",
-    text: "Track progress with SLA timers. Once resolved, you can confirm and close the ticket.",
-  },
+const capabilities = [
+  { icon: MessageSquareText, title: "One clear request queue", text: "Bring IT, HR and Facilities support into one organized place." },
+  { icon: Clock3, title: "SLA-aware workflows", text: "Priorities and due dates make urgent work visible before it slips." },
+  { icon: ShieldCheck, title: "Role-based access", text: "Employee, agent and administrator workspaces keep responsibilities clear." },
+  { icon: Activity, title: "Traceable progress", text: "Follow status changes, comments and ownership through the request timeline." },
 ];
 
-const features = [
-  {
-    icon: Clock,
-    title: "SLA tracking",
-    text: "Every priority (urgent, high, medium, low) has a strict due date. Breached tickets are flagged.",
-  },
-  {
-    icon: Briefcase,
-    title: "Department routing",
-    text: "Requests are automatically grouped by department so agents only see what they can fix.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Strict access control",
-    text: "Admin approval is required for all accounts. Employees only see their own tickets.",
-  },
-  {
-    icon: LayoutDashboard,
-    title: "Live dashboards",
-    text: "Admins can view overall workload, breached requests, and agent performance.",
-  },
-  {
-    icon: History,
-    title: "Full audit log",
-    text: "Every status change, claim, and comment is permanently recorded.",
-  },
-  {
-    icon: Users,
-    title: "Role-based views",
-    text: "Separate portals for Employees, Agents, and Admins.",
-  },
+const roles = [
+  { name: "Employee", detail: "Create requests and follow your own work.", icon: Users2 },
+  { name: "Support agent", detail: "Review your department queue and manage assigned work.", icon: Zap },
+  { name: "Administrator", detail: "Review service activity and manage workspace access.", icon: Building2 },
 ];
 
 export default function Landing() {
   return (
-    <div className={styles.wrap}>
-      <header className={styles.bar}>
-        <span className={styles.brand}>RelayDesk</span>
-        <nav className={styles.actions}>
-          <a href="#how" className={styles.anchor}>
-            How it works
-          </a>
-          <a href="#features" className={styles.anchor}>
-            Features
-          </a>
-          <Link to="/login" className={styles.signin}>
-            Sign in
-          </Link>
-          <Link to="/register" className={styles.create}>
-            Create account
-          </Link>
+    <main className={styles.page}>
+      <header className={styles.nav}>
+        <Link to="/" className={styles.brand}><span className={styles.brandMark}>R</span> relaydesk<span className={styles.brandDot}>.</span></Link>
+        <nav className={styles.navLinks}>
+          <a href="#platform">Platform</a>
+          <a href="#roles">Workspaces</a>
+          <Link to="/login">Sign in</Link>
+          <Link to="/register" className={styles.navCta}>Get started <ArrowUpRight size={16}/></Link>
         </nav>
       </header>
 
       <section className={styles.hero}>
-        <p className={styles.tag}>Internal Support Portal</p>
-        <h1 className={styles.title}>
-          Fast, tracked support for <span>every department</span>
-        </h1>
-        <p className={styles.lead}>
-          Submit IT, HR, and Facilities requests. Our agents claim and resolve
-          tickets with strict SLA timers to keep the company running.
-        </p>
-        <div className={styles.cta}>
-          <Link to="/register" className={styles.create}>
-            Create account
-          </Link>
-          <Link to="/login" className={styles.ghost}>
-            Sign in
-          </Link>
-        </div>
-
-        {/* Modern App Mockup */}
-        <div className={styles.mockup}>
-          <div className={styles.mockupHeader}>
-            <div className={styles.dot}></div>
-            <div className={styles.dot}></div>
-            <div className={styles.dot}></div>
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}><span/> INTERNAL SERVICE MANAGEMENT, REIMAGINED</p>
+          <h1>Good support keeps <em>everything</em> moving.</h1>
+          <p className={styles.heroText}>RelayDesk gives every team a clearer way to request help, manage service work and see what happens next.</p>
+          <div className={styles.heroActions}>
+            <Link to="/register" className={styles.primary}>Create your account <ArrowUpRight size={17}/></Link>
+            <Link to="/login" className={styles.secondary}>Sign in <span>→</span></Link>
           </div>
-          <div className={styles.mockupBody}>
-            <div className={styles.mockupRow} style={{ width: "80%" }}>
-              <Clock
-                size={16}
-                style={{ marginRight: "10px", color: "#4f46e5" }}
-              />
-              Ticket #1042 - WiFi is down on Floor 3
-            </div>
-            <div
-              className={styles.mockupRow}
-              style={{
-                width: "60%",
-                marginLeft: "10%",
-                background: "#e0e7ff",
-                borderColor: "#c7d2fe",
-                color: "#4f46e5",
-              }}
-            >
-              <CheckCircle size={16} style={{ marginRight: "10px" }} />
-              Assigned to IT Agent
-            </div>
-            <div className={styles.mockupRow} style={{ width: "70%" }}>
-              <ShieldCheck
-                size={16}
-                style={{ marginRight: "10px", color: "#10b981" }}
-              />
-              SLA Timer: 3 hours remaining
-            </div>
+          <div className={styles.proof}><span className={styles.proofIcon}><CheckCircle2 size={17}/></span><span>One workspace for IT, HR and Facilities</span></div>
+        </div>
+
+        <div className={styles.visual}>
+          <div className={styles.visualTop}><span>WORKSPACE OVERVIEW</span><span className={styles.live}><i/> LIVE WORKFLOW</span></div>
+          <div className={styles.visualTitle}>Service at a glance <span>↗</span></div>
+          <div className={styles.metricGrid}>
+            <div className={styles.metric}><small>OPEN REQUESTS</small><strong>24</strong><span>Across all teams</span></div>
+            <div className={styles.metric}><small>IN PROGRESS</small><strong>08</strong><span>Being handled now</span></div>
           </div>
+          <div className={styles.taskHead}><span>RECENT ACTIVITY</span><span>VIEW QUEUE ↗</span></div>
+          <div className={styles.task}><span className={styles.taskIcon}><Layers3 size={17}/></span><div><b>Access to shared drive</b><small>IT Support · Request #1042</small></div><span className={styles.status}>IN PROGRESS</span></div>
+          <div className={styles.task}><span className={styles.taskIcon}><Clock3 size={17}/></span><div><b>Update employee details</b><small>Human Resources · Request #1041</small></div><span className={styles.statusMuted}>OPEN</span></div>
+          <div className={styles.task}><span className={styles.taskIcon}><CheckCircle2 size={17}/></span><div><b>Meeting room display issue</b><small>Facilities · Request #1039</small></div><span className={styles.statusDone}>RESOLVED</span></div>
+          <p className={styles.visualNote}>Illustrative workspace preview · sample figures</p>
         </div>
+        <div className={styles.heroFoot}><span>01 / A BETTER SUPPORT EXPERIENCE</span><span>SCROLL TO EXPLORE ↓</span></div>
       </section>
 
-      <section id="how" className={styles.section}>
-        <h2>How it works</h2>
-        <div className={styles.steps}>
-          {steps.map((s) => (
-            <div key={s.title} className={styles.step}>
-              <div className={styles.icon}>
-                <s.icon size={26} />
-              </div>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
-          ))}
-        </div>
+      <section className={styles.intro} id="platform">
+        <div><p className={styles.sectionLabel}>THE PLATFORM</p><h2>Less chasing.<br/><em>More clarity.</em></h2></div>
+        <p className={styles.introText}>From the first request to the final resolution, RelayDesk brings the process into view. Teams know what needs attention, who owns it and where things stand.</p>
       </section>
 
-      <section id="features" className={`${styles.section} ${styles.alt}`}>
-        <h2>Built for internal support</h2>
-        <div className={styles.features}>
-          {features.map((f) => (
-            <div key={f.title} className={styles.feature}>
-              <div className={styles.icon}>
-                <f.icon size={26} />
-              </div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </div>
-          ))}
-        </div>
+      <section className={styles.features}>
+        {capabilities.map((item, index) => <article className={styles.feature} key={item.title}>
+          <div className={styles.featureTop}><span>0{index + 1}</span><item.icon size={22}/></div>
+          <h3>{item.title}</h3><p>{item.text}</p><span className={styles.featureLine}/>
+        </article>)}
       </section>
 
-      <section className={styles.final}>
-        <h2>Need help from a team?</h2>
-        <p>
-          Log in to submit a new request or check the status of an existing one.
-        </p>
-        <Link
-          to="/login"
-          className={styles.create}
-          style={{ padding: "0.75rem 2rem", fontSize: "1rem" }}
-        >
-          Sign in to Portal
-        </Link>
+      <section className={styles.roles} id="roles">
+        <div className={styles.rolesHead}><div><p className={styles.sectionLabel}>BUILT AROUND YOUR ROLE</p><h2>One service desk.<br/><em>Three perspectives.</em></h2></div><p>Each workspace is designed around the work that person needs to do.</p></div>
+        <div className={styles.roleGrid}>{roles.map((role, i) => <article className={styles.role} key={role.name}><span className={styles.roleNumber}>0{i+1}</span><role.icon size={25}/><h3>{role.name}</h3><p>{role.detail}</p></article>)}</div>
       </section>
 
-      <footer className={styles.footer}>
-        © 2026 RelayDesk · Demo project for the Arrowstack internship
-      </footer>
-    </div>
+      <section className={styles.demo}>
+        <div><p className={styles.sectionLabel}>TAKE A LOOK AROUND</p><h2>See RelayDesk<br/><em>in action.</em></h2><p>Explore the different workspaces using the public demo accounts on the sign-in page.</p></div>
+        <Link to="/login" className={styles.demoCta}>Explore the demo <ArrowUpRight size={18}/></Link>
+      </section>
+
+      <footer className={styles.footer}><Link to="/" className={styles.brand}><span className={styles.brandMark}>R</span> relaydesk<span className={styles.brandDot}>.</span></Link><span>© 2026 RelayDesk · Service desk management</span><Link to="/login">Sign in ↗</Link></footer>
+    </main>
   );
 }

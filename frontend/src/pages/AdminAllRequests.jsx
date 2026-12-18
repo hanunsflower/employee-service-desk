@@ -24,7 +24,8 @@ export default function AdminAllRequests() {
     ];
     const csv = rows.map((row) => row.map((value) => {
       const raw = String(value ?? "");
-      const safe = /^[=+\\-@]/.test(raw) ? `'${raw}` : raw;
+      const startsWithFormula = ["=", "+", "-", "@"].includes(raw[0]);
+      const safe = startsWithFormula ? `'${raw}` : raw;
       return `"${safe.replace(/"/g, '""')}"`;
     }).join(",")).join("\r\n");
     const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8;" });

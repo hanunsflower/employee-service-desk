@@ -91,7 +91,7 @@ VITE_API_URL=http://localhost:3000 npm run dev
 
 ## Demo accounts for local development
 
-The demo seed script is intentionally disabled when `NODE_ENV=production`. Set a unique local-only password before running it:
+The demo seed script is intentionally disabled when `NODE_ENV=production`. Set a unique local-only password before running it. For local Vite development only, copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_ENABLE_DEMO_AUTH=true` to show the demo sign-in shortcuts:
 
 ```bash
 cd backend

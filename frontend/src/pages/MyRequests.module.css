@@ -38,3 +38,5 @@
 .emptyIcon { width: 46px; height: 46px; display: grid; place-items: center; margin: 0 auto; border-radius: 14px; color: var(--primary); background: var(--primary-soft); }
 .loading { padding: 60px; color: var(--muted); text-align: center; }
 @media(max-width:650px) { .pageHeader { align-items: flex-start; flex-direction: column; } .toolbar { align-items: stretch; flex-direction: column; gap: 9px; } .search { padding: 8px 3px; } .resultCount { padding: 2px 3px; } .grid { grid-template-columns: 1fr; } }
+
+.exportBtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; color: #59657b; background: #fff; font-size: .75rem; font-weight: 800; white-space: nowrap; transition: .2s; }.exportBtn:hover { border-color: #d4d1fa; color: var(--primary); background: #fbfaff; }.exportBtn:disabled { opacity: .45; cursor: not-allowed; }

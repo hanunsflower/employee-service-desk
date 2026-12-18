@@ -100,7 +100,14 @@ function App() {
         />
 
         {/* Shared Detail Route (Accessible by Employee, Agent, and Admin) */}
-        <Route path="/requests/:id" element={<RequestDetail />} />
+        <Route
+          path="/requests/:id"
+          element={
+            <ProtectedRoute>
+              <RequestDetail />
+            </ProtectedRoute>
+          }
+        />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

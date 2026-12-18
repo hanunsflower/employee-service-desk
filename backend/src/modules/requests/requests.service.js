@@ -378,7 +378,7 @@ export async function getDashboardStats(db = pool) {
 }
 
 export async function getRequestActivity(requestId, user, db = pool) {
-  await getRequestById(requestId, user);
+  await getRequestById(requestId, user, db);
 
   const client = await db.connect();
   try {

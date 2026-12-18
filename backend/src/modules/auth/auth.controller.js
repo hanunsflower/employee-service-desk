@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import pool from '../../db/db.js';
+import pool, { getPool } from '../../db/db.js';
 
 export async function register(req, res) {
   const { email, password, fullName } = req.body ?? {};
@@ -70,5 +70,38 @@ export async function login(req, res) {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Server error' });
+  }
+}
+
+// Public role previews authenticate only against the isolated demo database.
+// No demo identity is ever looked up in the production database.
+export async function demoLogin(req, res) {
+  const { role } = req.body ?? {};
+  if (!['employee', 'agent', 'admin'].includes(role)) {
+    return res.status(400).json({ error: 'Choose a valid demo workspace' });
+  }
+
+  let demoDb;
+  try {
+    demoDb = getPool(true);
+    const result = await demoDb.query(
+      'SELECT id, role, status, department_id FROM users WHERE email = $1 AND role = $2',
+      [`${role}@demo.local`, role]
+    );
+    const user = result.rows[0];
+    if (!user || user.status !== 'approved') {
+      return res.status(503).json({ error: 'Demo workspaces are not initialized yet. Please try again later.' });
+    }
+
+    const token = jwt.sign(
+      { id: user.id, role: user.role, departmentId: user.department_id, demo: true },
+      process.env.JWT_SECRET,
+      { expiresIn: '2h' }
+    );
+    return res.json({ token, demo: true, role: user.role });
+  } catch (err) {
+    if (err.status === 503) return res.status(503).json({ error: err.message });
+    console.error('Demo login failed:', err.message);
+    return res.status(503).json({ error: 'Demo workspaces are not ready yet.' });
   }
 }

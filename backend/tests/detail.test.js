@@ -65,6 +65,10 @@ describe('Request Detail and Comments', () => {
     assert.equal(list.data.length, 2);
     assert.equal(list.data[0].body, 'This is urgent, please help.');
     assert.equal(list.data[1].author_name, 'Test dagent');
+
+    const activity = await api('GET', `/api/requests/${requestId}/activity`, { token: employee.token });
+    assert.equal(activity.status, 200);
+    assert.ok(activity.data.some((item) => item.action === 'request_comment_added'));
   });
 
   it('rejects an empty comment (400)', async () => {

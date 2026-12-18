@@ -1,5 +1,3 @@
-import pool from '../../db/db.js';
-
 export async function listUsers(req, res) {
   const status = req.query.status || 'pending';
   if (!['pending', 'approved', 'rejected'].includes(status)) {

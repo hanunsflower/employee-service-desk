@@ -12,7 +12,8 @@
     "test": "node --env-file=.env --env-file=.env.test --test",
     "migrate:prod": "node src/migrate.js",
     "seed:prod": "node src/seed-prod-admin.js",
-    "seed:dev": "node --env-file=.env src/seed-admin.js"
+    "seed:dev": "node --env-file=.env src/seed-admin.js",
+    "test:ci": "node --test"
   },
   "keywords": [],
   "author": "",

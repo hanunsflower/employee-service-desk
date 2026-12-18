@@ -74,14 +74,15 @@ export default function RequestDetail() {
       </div>
     );
 
-  const isEmployee = currentUser.role === "employee";
-  const isAgent = currentUser.role === "agent";
+  const isEmployee = currentUser?.role === "employee";
+  const isAgent = currentUser?.role === "agent";
+  const backPath = isEmployee ? "/requests" : isAgent ? "/queue" : "/admin/all";
 
   return (
     <div className={styles.container}>
       <div className={styles.header}>
         <Link
-          to={isEmployee ? "/requests" : "/queue"}
+          to={backPath}
           className={styles.backLink}
         >
           &larr; Back to list
